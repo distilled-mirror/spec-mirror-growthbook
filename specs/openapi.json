@@ -1293,6 +1293,8 @@
                                     }
                                   },
                                   "scheduleRules": {
+                                    "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                                    "deprecated": true,
                                     "type": "array",
                                     "items": {
                                       "$ref": "#/components/schemas/ScheduleRule"
@@ -1429,6 +1431,8 @@
                                     }
                                   },
                                   "scheduleRules": {
+                                    "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                                    "deprecated": true,
                                     "type": "array",
                                     "items": {
                                       "$ref": "#/components/schemas/ScheduleRule"
@@ -1604,6 +1608,8 @@
                                     }
                                   },
                                   "scheduleRules": {
+                                    "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                                    "deprecated": true,
                                     "type": "array",
                                     "items": {
                                       "$ref": "#/components/schemas/ScheduleRule"
@@ -1805,6 +1811,8 @@
                                     }
                                   },
                                   "scheduleRules": {
+                                    "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                                    "deprecated": true,
                                     "type": "array",
                                     "items": {
                                       "$ref": "#/components/schemas/ScheduleRule"
@@ -2061,6 +2069,8 @@
                                         }
                                       },
                                       "scheduleRules": {
+                                        "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                                        "deprecated": true,
                                         "type": "array",
                                         "items": {
                                           "$ref": "#/components/schemas/ScheduleRule"
@@ -2197,6 +2207,8 @@
                                         }
                                       },
                                       "scheduleRules": {
+                                        "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                                        "deprecated": true,
                                         "type": "array",
                                         "items": {
                                           "$ref": "#/components/schemas/ScheduleRule"
@@ -2372,6 +2384,8 @@
                                         }
                                       },
                                       "scheduleRules": {
+                                        "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                                        "deprecated": true,
                                         "type": "array",
                                         "items": {
                                           "$ref": "#/components/schemas/ScheduleRule"
@@ -2573,6 +2587,8 @@
                                         }
                                       },
                                       "scheduleRules": {
+                                        "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                                        "deprecated": true,
                                         "type": "array",
                                         "items": {
                                           "$ref": "#/components/schemas/ScheduleRule"
@@ -3038,6 +3054,8 @@
                                     }
                                   },
                                   "scheduleRules": {
+                                    "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                                    "deprecated": true,
                                     "type": "array",
                                     "items": {
                                       "$ref": "#/components/schemas/ScheduleRule"
@@ -3174,6 +3192,8 @@
                                     }
                                   },
                                   "scheduleRules": {
+                                    "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                                    "deprecated": true,
                                     "type": "array",
                                     "items": {
                                       "$ref": "#/components/schemas/ScheduleRule"
@@ -3349,6 +3369,8 @@
                                     }
                                   },
                                   "scheduleRules": {
+                                    "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                                    "deprecated": true,
                                     "type": "array",
                                     "items": {
                                       "$ref": "#/components/schemas/ScheduleRule"
@@ -3550,6 +3572,8 @@
                                     }
                                   },
                                   "scheduleRules": {
+                                    "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                                    "deprecated": true,
                                     "type": "array",
                                     "items": {
                                       "$ref": "#/components/schemas/ScheduleRule"
@@ -3806,6 +3830,8 @@
                                         }
                                       },
                                       "scheduleRules": {
+                                        "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                                        "deprecated": true,
                                         "type": "array",
                                         "items": {
                                           "$ref": "#/components/schemas/ScheduleRule"
@@ -3942,6 +3968,8 @@
                                         }
                                       },
                                       "scheduleRules": {
+                                        "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                                        "deprecated": true,
                                         "type": "array",
                                         "items": {
                                           "$ref": "#/components/schemas/ScheduleRule"
@@ -4117,6 +4145,8 @@
                                         }
                                       },
                                       "scheduleRules": {
+                                        "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                                        "deprecated": true,
                                         "type": "array",
                                         "items": {
                                           "$ref": "#/components/schemas/ScheduleRule"
@@ -4318,6 +4348,8 @@
                                         }
                                       },
                                       "scheduleRules": {
+                                        "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                                        "deprecated": true,
                                         "type": "array",
                                         "items": {
                                           "$ref": "#/components/schemas/ScheduleRule"
@@ -6191,6 +6223,8 @@
                             }
                           },
                           "scheduleRules": {
+                            "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                            "deprecated": true,
                             "type": "array",
                             "items": {
                               "type": "object",
@@ -6316,6 +6350,8 @@
                             }
                           },
                           "scheduleRules": {
+                            "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                            "deprecated": true,
                             "type": "array",
                             "items": {
                               "type": "object",
@@ -6537,6 +6573,8 @@
                             }
                           },
                           "scheduleRules": {
+                            "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                            "deprecated": true,
                             "type": "array",
                             "items": {
                               "type": "object",
@@ -7452,6 +7490,8 @@
                         }
                       },
                       "scheduleRules": {
+                        "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                        "deprecated": true,
                         "anyOf": [
                           {
                             "type": "array",
@@ -10177,6 +10217,8 @@
                               }
                             },
                             "scheduleRules": {
+                              "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                              "deprecated": true,
                               "type": "array",
                               "items": {
                                 "type": "object",
@@ -10354,6 +10396,8 @@
                               }
                             },
                             "scheduleRules": {
+                              "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                              "deprecated": true,
                               "type": "array",
                               "items": {
                                 "type": "object",
@@ -10569,6 +10613,8 @@
                               }
                             },
                             "scheduleRules": {
+                              "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                              "deprecated": true,
                               "type": "array",
                               "items": {
                                 "type": "object",
@@ -10766,6 +10812,8 @@
                               }
                             },
                             "scheduleRules": {
+                              "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                              "deprecated": true,
                               "type": "array",
                               "items": {
                                 "type": "object",
@@ -11207,6 +11255,8 @@
                               }
                             },
                             "scheduleRules": {
+                              "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                              "deprecated": true,
                               "type": "array",
                               "items": {
                                 "type": "object",
@@ -11384,6 +11434,8 @@
                               }
                             },
                             "scheduleRules": {
+                              "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                              "deprecated": true,
                               "type": "array",
                               "items": {
                                 "type": "object",
@@ -11599,6 +11651,8 @@
                               }
                             },
                             "scheduleRules": {
+                              "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                              "deprecated": true,
                               "type": "array",
                               "items": {
                                 "type": "object",
@@ -11796,6 +11850,8 @@
                               }
                             },
                             "scheduleRules": {
+                              "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                              "deprecated": true,
                               "type": "array",
                               "items": {
                                 "type": "object",
@@ -26743,6 +26799,12 @@
                   "includeRedirectExperiments": {
                     "type": "boolean"
                   },
+                  "allowCustomJs": {
+                    "type": "boolean"
+                  },
+                  "allowCrossOriginRedirects": {
+                    "type": "boolean"
+                  },
                   "includeRuleIds": {
                     "type": "boolean"
                   },
@@ -26942,6 +27004,12 @@
                     "type": "boolean"
                   },
                   "includeRedirectExperiments": {
+                    "type": "boolean"
+                  },
+                  "allowCustomJs": {
+                    "type": "boolean"
+                  },
+                  "allowCrossOriginRedirects": {
                     "type": "boolean"
                   },
                   "includeRuleIds": {
@@ -27701,6 +27769,12 @@
                     "type": "boolean"
                   },
                   "includeRedirectExperiments": {
+                    "type": "boolean"
+                  },
+                  "allowCustomJs": {
+                    "type": "boolean"
+                  },
+                  "allowCrossOriginRedirects": {
                     "type": "boolean"
                   },
                   "includeRuleIds": {
@@ -49437,7 +49511,7 @@
       "post": {
         "operationId": "postEventWebhook",
         "summary": "Create an event webhook",
-        "description": "The URL and header values can reference webhook secrets as `{{ KEY }}`, which are filled in at send time.",
+        "description": "The URL and header values can reference webhook secrets as `{{ KEY }}`, which are filled in at send time. A `datadog` webhook must use `POST` and send its API key in a `DD-API-KEY` header; see [Send changes to Datadog](https://docs.growthbook.io/integrations/datadog#send-changes-to-datadog).",
         "tags": [
           "event-webhooks"
         ],
@@ -49449,6 +49523,7 @@
                 "type": "object",
                 "properties": {
                   "events": {
+                    "description": "Event names or wildcards such as \"feature.*\", or \"*\" for every event. Required, except a `datadog` webhook defaults to \"*\" and sends only the events it supports.",
                     "minItems": 1,
                     "type": "array",
                     "items": {
@@ -49475,7 +49550,8 @@
                   },
                   "url": {
                     "type": "string",
-                    "format": "uri"
+                    "format": "uri",
+                    "description": "Where events are sent. For a `datadog` webhook, Datadog's event intake for your site: `https://event-management-intake.datadoghq.com/api/v2/events`, `https://event-management-intake.us3.datadoghq.com/api/v2/events`, `https://event-management-intake.us5.datadoghq.com/api/v2/events`, `https://event-management-intake.datadoghq.eu/api/v2/events`, `https://event-management-intake.ap1.datadoghq.com/api/v2/events`, `https://event-management-intake.ap2.datadoghq.com/api/v2/events`, `https://event-management-intake.ddog-gov.com/api/v2/events`."
                   },
                   "name": {
                     "type": "string",
@@ -49490,7 +49566,8 @@
                       "raw",
                       "json",
                       "slack",
-                      "discord"
+                      "discord",
+                      "datadog"
                     ]
                   },
                   "method": {
@@ -49521,10 +49598,19 @@
                       }
                     ],
                     "description": "Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default."
+                  },
+                  "datadog": {
+                    "type": "object",
+                    "properties": {
+                      "service": {
+                        "description": "The Datadog service the changes are sent to. The webhook's Projects, tags and environments choose which changes those are.",
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "required": [
-                  "events",
                   "url",
                   "name",
                   "enabled",
@@ -49562,7 +49648,7 @@
         "x-codeSamples": [
           {
             "lang": "cURL",
-            "source": "curl -X POST 'https://api.growthbook.io/api/v1/event-webhooks' \\\n  -H 'Authorization: Bearer YOUR_API_KEY' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"name\":\"Feature changes to Datadog\",\"url\":\"https://example.com/growthbook-events\",\"enabled\":true,\"events\":[\"feature.*\"],\"payloadType\":\"json\"}'"
+            "source": "curl -X POST 'https://api.growthbook.io/api/v1/event-webhooks' \\\n  -H 'Authorization: Bearer YOUR_API_KEY' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"name\":\"Datadog change tracking\",\"url\":\"https://event-management-intake.datadoghq.com/api/v2/events\",\"enabled\":true,\"payloadType\":\"datadog\",\"headers\":{\"DD-API-KEY\":\"{{ DATADOG_API_KEY }}\"},\"environments\":[\"production\"],\"datadog\":{\"service\":\"checkout-api\"}}'"
           }
         ]
       }
@@ -49638,6 +49724,7 @@
                 "type": "object",
                 "properties": {
                   "events": {
+                    "description": "Event names or wildcards such as \"feature.*\", or \"*\" for every event. Required, except a `datadog` webhook defaults to \"*\" and sends only the events it supports.",
                     "minItems": 1,
                     "type": "array",
                     "items": {
@@ -49664,7 +49751,8 @@
                   },
                   "url": {
                     "type": "string",
-                    "format": "uri"
+                    "format": "uri",
+                    "description": "Where events are sent. For a `datadog` webhook, Datadog's event intake for your site: `https://event-management-intake.datadoghq.com/api/v2/events`, `https://event-management-intake.us3.datadoghq.com/api/v2/events`, `https://event-management-intake.us5.datadoghq.com/api/v2/events`, `https://event-management-intake.datadoghq.eu/api/v2/events`, `https://event-management-intake.ap1.datadoghq.com/api/v2/events`, `https://event-management-intake.ap2.datadoghq.com/api/v2/events`, `https://event-management-intake.ddog-gov.com/api/v2/events`."
                   },
                   "name": {
                     "type": "string",
@@ -49679,7 +49767,8 @@
                       "raw",
                       "json",
                       "slack",
-                      "discord"
+                      "discord",
+                      "datadog"
                     ]
                   },
                   "method": {
@@ -49710,6 +49799,16 @@
                       }
                     ],
                     "description": "Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default."
+                  },
+                  "datadog": {
+                    "type": "object",
+                    "properties": {
+                      "service": {
+                        "description": "The Datadog service the changes are sent to. The webhook's Projects, tags and environments choose which changes those are.",
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": false
@@ -52878,7 +52977,8 @@
                                       "enum": [
                                         "total",
                                         "per_unit",
-                                        "percent_of_population"
+                                        "percent_of_population",
+                                        "per_population_member"
                                       ]
                                     },
                                     "chartSettings": {
@@ -52892,6 +52992,10 @@
                                         },
                                         "anchorYAxisToZero": {
                                           "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                          "type": "boolean"
+                                        },
+                                        "separateValueCharts": {
+                                          "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                           "type": "boolean"
                                         }
                                       },
@@ -52984,12 +53088,13 @@
                                                 ]
                                               },
                                               "showAs": {
-                                                "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).",
+                                                "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                                                 "type": "string",
                                                 "enum": [
                                                   "total",
                                                   "per_unit",
-                                                  "percent_of_population"
+                                                  "percent_of_population",
+                                                  "per_population_member"
                                                 ]
                                               }
                                             },
@@ -53441,7 +53546,8 @@
                                       "enum": [
                                         "total",
                                         "per_unit",
-                                        "percent_of_population"
+                                        "percent_of_population",
+                                        "per_population_member"
                                       ]
                                     },
                                     "chartSettings": {
@@ -53455,6 +53561,10 @@
                                         },
                                         "anchorYAxisToZero": {
                                           "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                          "type": "boolean"
+                                        },
+                                        "separateValueCharts": {
+                                          "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                           "type": "boolean"
                                         }
                                       },
@@ -54003,7 +54113,8 @@
                                       "enum": [
                                         "total",
                                         "per_unit",
-                                        "percent_of_population"
+                                        "percent_of_population",
+                                        "per_population_member"
                                       ]
                                     },
                                     "chartSettings": {
@@ -54017,6 +54128,10 @@
                                         },
                                         "anchorYAxisToZero": {
                                           "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                          "type": "boolean"
+                                        },
+                                        "separateValueCharts": {
+                                          "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                           "type": "boolean"
                                         }
                                       },
@@ -54587,7 +54702,8 @@
                                       "enum": [
                                         "total",
                                         "per_unit",
-                                        "percent_of_population"
+                                        "percent_of_population",
+                                        "per_population_member"
                                       ]
                                     },
                                     "chartSettings": {
@@ -54601,6 +54717,10 @@
                                         },
                                         "anchorYAxisToZero": {
                                           "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                          "type": "boolean"
+                                        },
+                                        "separateValueCharts": {
+                                          "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                           "type": "boolean"
                                         }
                                       },
@@ -55177,7 +55297,8 @@
                                       "enum": [
                                         "total",
                                         "per_unit",
-                                        "percent_of_population"
+                                        "percent_of_population",
+                                        "per_population_member"
                                       ]
                                     },
                                     "chartSettings": {
@@ -55191,6 +55312,10 @@
                                         },
                                         "anchorYAxisToZero": {
                                           "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                          "type": "boolean"
+                                        },
+                                        "separateValueCharts": {
+                                          "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                           "type": "boolean"
                                         }
                                       },
@@ -57616,7 +57741,8 @@
                                       "enum": [
                                         "total",
                                         "per_unit",
-                                        "percent_of_population"
+                                        "percent_of_population",
+                                        "per_population_member"
                                       ]
                                     },
                                     "chartSettings": {
@@ -57630,6 +57756,10 @@
                                         },
                                         "anchorYAxisToZero": {
                                           "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                          "type": "boolean"
+                                        },
+                                        "separateValueCharts": {
+                                          "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                           "type": "boolean"
                                         }
                                       },
@@ -57722,12 +57852,13 @@
                                                 ]
                                               },
                                               "showAs": {
-                                                "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).",
+                                                "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                                                 "type": "string",
                                                 "enum": [
                                                   "total",
                                                   "per_unit",
-                                                  "percent_of_population"
+                                                  "percent_of_population",
+                                                  "per_population_member"
                                                 ]
                                               }
                                             },
@@ -58168,7 +58299,8 @@
                                       "enum": [
                                         "total",
                                         "per_unit",
-                                        "percent_of_population"
+                                        "percent_of_population",
+                                        "per_population_member"
                                       ]
                                     },
                                     "chartSettings": {
@@ -58182,6 +58314,10 @@
                                         },
                                         "anchorYAxisToZero": {
                                           "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                          "type": "boolean"
+                                        },
+                                        "separateValueCharts": {
+                                          "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                           "type": "boolean"
                                         }
                                       },
@@ -58719,7 +58855,8 @@
                                       "enum": [
                                         "total",
                                         "per_unit",
-                                        "percent_of_population"
+                                        "percent_of_population",
+                                        "per_population_member"
                                       ]
                                     },
                                     "chartSettings": {
@@ -58733,6 +58870,10 @@
                                         },
                                         "anchorYAxisToZero": {
                                           "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                          "type": "boolean"
+                                        },
+                                        "separateValueCharts": {
+                                          "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                           "type": "boolean"
                                         }
                                       },
@@ -59292,7 +59433,8 @@
                                       "enum": [
                                         "total",
                                         "per_unit",
-                                        "percent_of_population"
+                                        "percent_of_population",
+                                        "per_population_member"
                                       ]
                                     },
                                     "chartSettings": {
@@ -59306,6 +59448,10 @@
                                         },
                                         "anchorYAxisToZero": {
                                           "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                          "type": "boolean"
+                                        },
+                                        "separateValueCharts": {
+                                          "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                           "type": "boolean"
                                         }
                                       },
@@ -59871,7 +60017,8 @@
                                       "enum": [
                                         "total",
                                         "per_unit",
-                                        "percent_of_population"
+                                        "percent_of_population",
+                                        "per_population_member"
                                       ]
                                     },
                                     "chartSettings": {
@@ -59885,6 +60032,10 @@
                                         },
                                         "anchorYAxisToZero": {
                                           "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                          "type": "boolean"
+                                        },
+                                        "separateValueCharts": {
+                                          "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                           "type": "boolean"
                                         }
                                       },
@@ -62600,7 +62751,8 @@
                                   "enum": [
                                     "total",
                                     "per_unit",
-                                    "percent_of_population"
+                                    "percent_of_population",
+                                    "per_population_member"
                                   ]
                                 },
                                 "chartSettings": {
@@ -62614,6 +62766,10 @@
                                     },
                                     "anchorYAxisToZero": {
                                       "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                      "type": "boolean"
+                                    },
+                                    "separateValueCharts": {
+                                      "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                       "type": "boolean"
                                     }
                                   },
@@ -62706,12 +62862,13 @@
                                             ]
                                           },
                                           "showAs": {
-                                            "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).",
+                                            "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                                             "type": "string",
                                             "enum": [
                                               "total",
                                               "per_unit",
-                                              "percent_of_population"
+                                              "percent_of_population",
+                                              "per_population_member"
                                             ]
                                           }
                                         },
@@ -63152,7 +63309,8 @@
                                   "enum": [
                                     "total",
                                     "per_unit",
-                                    "percent_of_population"
+                                    "percent_of_population",
+                                    "per_population_member"
                                   ]
                                 },
                                 "chartSettings": {
@@ -63166,6 +63324,10 @@
                                     },
                                     "anchorYAxisToZero": {
                                       "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                      "type": "boolean"
+                                    },
+                                    "separateValueCharts": {
+                                      "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                       "type": "boolean"
                                     }
                                   },
@@ -63703,7 +63865,8 @@
                                   "enum": [
                                     "total",
                                     "per_unit",
-                                    "percent_of_population"
+                                    "percent_of_population",
+                                    "per_population_member"
                                   ]
                                 },
                                 "chartSettings": {
@@ -63717,6 +63880,10 @@
                                     },
                                     "anchorYAxisToZero": {
                                       "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                      "type": "boolean"
+                                    },
+                                    "separateValueCharts": {
+                                      "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                       "type": "boolean"
                                     }
                                   },
@@ -64276,7 +64443,8 @@
                                   "enum": [
                                     "total",
                                     "per_unit",
-                                    "percent_of_population"
+                                    "percent_of_population",
+                                    "per_population_member"
                                   ]
                                 },
                                 "chartSettings": {
@@ -64290,6 +64458,10 @@
                                     },
                                     "anchorYAxisToZero": {
                                       "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                      "type": "boolean"
+                                    },
+                                    "separateValueCharts": {
+                                      "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                       "type": "boolean"
                                     }
                                   },
@@ -64855,7 +65027,8 @@
                                   "enum": [
                                     "total",
                                     "per_unit",
-                                    "percent_of_population"
+                                    "percent_of_population",
+                                    "per_population_member"
                                   ]
                                 },
                                 "chartSettings": {
@@ -64869,6 +65042,10 @@
                                     },
                                     "anchorYAxisToZero": {
                                       "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                      "type": "boolean"
+                                    },
+                                    "separateValueCharts": {
+                                      "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                       "type": "boolean"
                                     }
                                   },
@@ -67619,7 +67796,8 @@
                                   "enum": [
                                     "total",
                                     "per_unit",
-                                    "percent_of_population"
+                                    "percent_of_population",
+                                    "per_population_member"
                                   ]
                                 },
                                 "chartSettings": {
@@ -67633,6 +67811,10 @@
                                     },
                                     "anchorYAxisToZero": {
                                       "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                      "type": "boolean"
+                                    },
+                                    "separateValueCharts": {
+                                      "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                       "type": "boolean"
                                     }
                                   },
@@ -67725,12 +67907,13 @@
                                             ]
                                           },
                                           "showAs": {
-                                            "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).",
+                                            "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                                             "type": "string",
                                             "enum": [
                                               "total",
                                               "per_unit",
-                                              "percent_of_population"
+                                              "percent_of_population",
+                                              "per_population_member"
                                             ]
                                           }
                                         },
@@ -68171,7 +68354,8 @@
                                   "enum": [
                                     "total",
                                     "per_unit",
-                                    "percent_of_population"
+                                    "percent_of_population",
+                                    "per_population_member"
                                   ]
                                 },
                                 "chartSettings": {
@@ -68185,6 +68369,10 @@
                                     },
                                     "anchorYAxisToZero": {
                                       "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                      "type": "boolean"
+                                    },
+                                    "separateValueCharts": {
+                                      "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                       "type": "boolean"
                                     }
                                   },
@@ -68722,7 +68910,8 @@
                                   "enum": [
                                     "total",
                                     "per_unit",
-                                    "percent_of_population"
+                                    "percent_of_population",
+                                    "per_population_member"
                                   ]
                                 },
                                 "chartSettings": {
@@ -68736,6 +68925,10 @@
                                     },
                                     "anchorYAxisToZero": {
                                       "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                      "type": "boolean"
+                                    },
+                                    "separateValueCharts": {
+                                      "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                       "type": "boolean"
                                     }
                                   },
@@ -69295,7 +69488,8 @@
                                   "enum": [
                                     "total",
                                     "per_unit",
-                                    "percent_of_population"
+                                    "percent_of_population",
+                                    "per_population_member"
                                   ]
                                 },
                                 "chartSettings": {
@@ -69309,6 +69503,10 @@
                                     },
                                     "anchorYAxisToZero": {
                                       "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                      "type": "boolean"
+                                    },
+                                    "separateValueCharts": {
+                                      "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                       "type": "boolean"
                                     }
                                   },
@@ -69874,7 +70072,8 @@
                                   "enum": [
                                     "total",
                                     "per_unit",
-                                    "percent_of_population"
+                                    "percent_of_population",
+                                    "per_population_member"
                                   ]
                                 },
                                 "chartSettings": {
@@ -69888,6 +70087,10 @@
                                     },
                                     "anchorYAxisToZero": {
                                       "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                      "type": "boolean"
+                                    },
+                                    "separateValueCharts": {
+                                      "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                       "type": "boolean"
                                     }
                                   },
@@ -75999,7 +76202,8 @@
                     "enum": [
                       "total",
                       "per_unit",
-                      "percent_of_population"
+                      "percent_of_population",
+                      "per_population_member"
                     ]
                   },
                   "chartSettings": {
@@ -76013,6 +76217,10 @@
                       },
                       "anchorYAxisToZero": {
                         "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                        "type": "boolean"
+                      },
+                      "separateValueCharts": {
+                        "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                         "type": "boolean"
                       }
                     },
@@ -76105,12 +76313,13 @@
                               ]
                             },
                             "showAs": {
-                              "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).",
+                              "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                               "type": "string",
                               "enum": [
                                 "total",
                                 "per_unit",
-                                "percent_of_population"
+                                "percent_of_population",
+                                "per_population_member"
                               ]
                             }
                           },
@@ -76622,7 +76831,8 @@
                                   "enum": [
                                     "total",
                                     "per_unit",
-                                    "percent_of_population"
+                                    "percent_of_population",
+                                    "per_population_member"
                                   ]
                                 },
                                 "chartSettings": {
@@ -76636,6 +76846,10 @@
                                     },
                                     "anchorYAxisToZero": {
                                       "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                      "type": "boolean"
+                                    },
+                                    "separateValueCharts": {
+                                      "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                       "type": "boolean"
                                     }
                                   },
@@ -76728,12 +76942,13 @@
                                             ]
                                           },
                                           "showAs": {
-                                            "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).",
+                                            "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                                             "type": "string",
                                             "enum": [
                                               "total",
                                               "per_unit",
-                                              "percent_of_population"
+                                              "percent_of_population",
+                                              "per_population_member"
                                             ]
                                           }
                                         },
@@ -77094,7 +77309,8 @@
                     "enum": [
                       "total",
                       "per_unit",
-                      "percent_of_population"
+                      "percent_of_population",
+                      "per_population_member"
                     ]
                   },
                   "chartSettings": {
@@ -77108,6 +77324,10 @@
                       },
                       "anchorYAxisToZero": {
                         "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                        "type": "boolean"
+                      },
+                      "separateValueCharts": {
+                        "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                         "type": "boolean"
                       }
                     },
@@ -77716,7 +77936,8 @@
                                   "enum": [
                                     "total",
                                     "per_unit",
-                                    "percent_of_population"
+                                    "percent_of_population",
+                                    "per_population_member"
                                   ]
                                 },
                                 "chartSettings": {
@@ -77730,6 +77951,10 @@
                                     },
                                     "anchorYAxisToZero": {
                                       "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                      "type": "boolean"
+                                    },
+                                    "separateValueCharts": {
+                                      "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                       "type": "boolean"
                                     }
                                   },
@@ -78187,7 +78412,8 @@
                     "enum": [
                       "total",
                       "per_unit",
-                      "percent_of_population"
+                      "percent_of_population",
+                      "per_population_member"
                     ]
                   },
                   "chartSettings": {
@@ -78201,6 +78427,10 @@
                       },
                       "anchorYAxisToZero": {
                         "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                        "type": "boolean"
+                      },
+                      "separateValueCharts": {
+                        "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                         "type": "boolean"
                       }
                     },
@@ -78831,7 +79061,8 @@
                                   "enum": [
                                     "total",
                                     "per_unit",
-                                    "percent_of_population"
+                                    "percent_of_population",
+                                    "per_population_member"
                                   ]
                                 },
                                 "chartSettings": {
@@ -78845,6 +79076,10 @@
                                     },
                                     "anchorYAxisToZero": {
                                       "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                      "type": "boolean"
+                                    },
+                                    "separateValueCharts": {
+                                      "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                       "type": "boolean"
                                     }
                                   },
@@ -79324,7 +79559,8 @@
                     "enum": [
                       "total",
                       "per_unit",
-                      "percent_of_population"
+                      "percent_of_population",
+                      "per_population_member"
                     ]
                   },
                   "chartSettings": {
@@ -79338,6 +79574,10 @@
                       },
                       "anchorYAxisToZero": {
                         "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                        "type": "boolean"
+                      },
+                      "separateValueCharts": {
+                        "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                         "type": "boolean"
                       }
                     },
@@ -79973,7 +80213,8 @@
                                   "enum": [
                                     "total",
                                     "per_unit",
-                                    "percent_of_population"
+                                    "percent_of_population",
+                                    "per_population_member"
                                   ]
                                 },
                                 "chartSettings": {
@@ -79987,6 +80228,10 @@
                                     },
                                     "anchorYAxisToZero": {
                                       "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                      "type": "boolean"
+                                    },
+                                    "separateValueCharts": {
+                                      "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                       "type": "boolean"
                                     }
                                   },
@@ -80471,7 +80716,8 @@
                     "enum": [
                       "total",
                       "per_unit",
-                      "percent_of_population"
+                      "percent_of_population",
+                      "per_population_member"
                     ]
                   },
                   "chartSettings": {
@@ -80485,6 +80731,10 @@
                       },
                       "anchorYAxisToZero": {
                         "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                        "type": "boolean"
+                      },
+                      "separateValueCharts": {
+                        "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                         "type": "boolean"
                       }
                     },
@@ -81115,7 +81365,8 @@
                                   "enum": [
                                     "total",
                                     "per_unit",
-                                    "percent_of_population"
+                                    "percent_of_population",
+                                    "per_population_member"
                                   ]
                                 },
                                 "chartSettings": {
@@ -81129,6 +81380,10 @@
                                     },
                                     "anchorYAxisToZero": {
                                       "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                      "type": "boolean"
+                                    },
+                                    "separateValueCharts": {
+                                      "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                       "type": "boolean"
                                     }
                                   },
@@ -81608,7 +81863,8 @@
                     "enum": [
                       "total",
                       "per_unit",
-                      "percent_of_population"
+                      "percent_of_population",
+                      "per_population_member"
                     ]
                   },
                   "chartSettings": {
@@ -81622,6 +81878,10 @@
                       },
                       "anchorYAxisToZero": {
                         "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                        "type": "boolean"
+                      },
+                      "separateValueCharts": {
+                        "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                         "type": "boolean"
                       }
                     },
@@ -82282,7 +82542,8 @@
                                   "enum": [
                                     "total",
                                     "per_unit",
-                                    "percent_of_population"
+                                    "percent_of_population",
+                                    "per_population_member"
                                   ]
                                 },
                                 "chartSettings": {
@@ -82296,6 +82557,10 @@
                                     },
                                     "anchorYAxisToZero": {
                                       "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                                      "type": "boolean"
+                                    },
+                                    "separateValueCharts": {
+                                      "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                                       "type": "boolean"
                                     }
                                   },
@@ -88848,11 +89113,12 @@
                 "type": "boolean"
               },
               "scheduleRules": {
+                "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                "deprecated": true,
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/ScheduleRule"
-                },
-                "description": "Simple time-based on/off schedule for this rule"
+                }
               },
               "scheduleType": {
                 "type": "string",
@@ -89002,11 +89268,12 @@
                 "type": "boolean"
               },
               "scheduleRules": {
+                "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                "deprecated": true,
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/ScheduleRule"
-                },
-                "description": "Simple time-based on/off schedule for this rule"
+                }
               },
               "scheduleType": {
                 "type": "string",
@@ -89161,11 +89428,12 @@
                 "type": "boolean"
               },
               "scheduleRules": {
+                "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                "deprecated": true,
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/ScheduleRule"
-                },
-                "description": "Simple time-based on/off schedule for this rule"
+                }
               },
               "scheduleType": {
                 "type": "string",
@@ -89352,11 +89620,12 @@
                 "type": "boolean"
               },
               "scheduleRules": {
+                "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                "deprecated": true,
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/ScheduleRule"
-                },
-                "description": "Simple time-based on/off schedule for this rule"
+                }
               },
               "scheduleType": {
                 "type": "string",
@@ -89500,11 +89769,12 @@
                 "type": "boolean"
               },
               "scheduleRules": {
+                "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                "deprecated": true,
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/ScheduleRule"
-                },
-                "description": "Simple time-based on/off schedule for this rule"
+                }
               },
               "scheduleType": {
                 "type": "string",
@@ -89644,11 +89914,12 @@
                 "type": "boolean"
               },
               "scheduleRules": {
+                "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+                "deprecated": true,
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/ScheduleRule"
-                },
-                "description": "Simple time-based on/off schedule for this rule"
+                }
               },
               "scheduleType": {
                 "type": "string",
@@ -91762,11 +92033,12 @@
             "type": "boolean"
           },
           "scheduleRules": {
+            "description": "Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.",
+            "deprecated": true,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ScheduleRule"
-            },
-            "description": "Simple time-based on/off schedule for this rule"
+            }
           },
           "scheduleType": {
             "type": "string",
@@ -97217,6 +97489,12 @@
           "includeRedirectExperiments": {
             "type": "boolean"
           },
+          "allowCustomJs": {
+            "type": "boolean"
+          },
+          "allowCrossOriginRedirects": {
+            "type": "boolean"
+          },
           "includeRuleIds": {
             "type": "boolean"
           },
@@ -97879,6 +98157,12 @@
             "type": "boolean"
           },
           "includeRedirectExperiments": {
+            "type": "boolean"
+          },
+          "allowCustomJs": {
+            "type": "boolean"
+          },
+          "allowCrossOriginRedirects": {
             "type": "boolean"
           },
           "includeRuleIds": {
@@ -106183,7 +106467,7 @@
               "organization",
               "private"
             ],
-            "description": "Visibility of the report. `private` (default) restricts access to the API caller and admins. `organization` makes it visible to all members of the organization in the GrowthBook UI. `public` additionally exposes it via a shareable URL (returned as `shareUrl`); anyone with the URL can view it without authentication."
+            "description": "Visibility of the report. `private` (default) restricts access to the report's owner. `organization` makes it visible to all members of the organization in the GrowthBook UI. `public` additionally exposes it via a shareable URL (returned as `shareUrl`); anyone with the URL can view it without authentication."
           },
           "shareUrl": {
             "type": "string",
@@ -106678,7 +106962,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Event names or wildcards such as \"feature.*\""
+            "description": "Event names or wildcards such as \"feature.*\", or \"*\" for every event. A `datadog` webhook sends only the events it supports."
           },
           "projects": {
             "type": "array",
@@ -106704,7 +106988,8 @@
               "raw",
               "json",
               "slack",
-              "discord"
+              "discord",
+              "datadog"
             ]
           },
           "method": {
@@ -106736,6 +107021,17 @@
               }
             ],
             "description": "Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default."
+          },
+          "datadog": {
+            "description": "Settings for the `datadog` payload type.",
+            "type": "object",
+            "properties": {
+              "service": {
+                "description": "The Datadog service the changes are sent to. The webhook's Projects, tags and environments choose which changes those are.",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
           },
           "signingKey": {
             "description": "Used to verify the signature header on each request. Only returned by GET.",
@@ -109689,7 +109985,8 @@
                           "enum": [
                             "total",
                             "per_unit",
-                            "percent_of_population"
+                            "percent_of_population",
+                            "per_population_member"
                           ]
                         },
                         "chartSettings": {
@@ -109703,6 +110000,10 @@
                             },
                             "anchorYAxisToZero": {
                               "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                              "type": "boolean"
+                            },
+                            "separateValueCharts": {
+                              "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                               "type": "boolean"
                             }
                           },
@@ -109795,12 +110096,13 @@
                                     ]
                                   },
                                   "showAs": {
-                                    "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).",
+                                    "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                                     "type": "string",
                                     "enum": [
                                       "total",
                                       "per_unit",
-                                      "percent_of_population"
+                                      "percent_of_population",
+                                      "per_population_member"
                                     ]
                                   }
                                 },
@@ -110253,7 +110555,8 @@
                           "enum": [
                             "total",
                             "per_unit",
-                            "percent_of_population"
+                            "percent_of_population",
+                            "per_population_member"
                           ]
                         },
                         "chartSettings": {
@@ -110267,6 +110570,10 @@
                             },
                             "anchorYAxisToZero": {
                               "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                              "type": "boolean"
+                            },
+                            "separateValueCharts": {
+                              "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                               "type": "boolean"
                             }
                           },
@@ -110816,7 +111123,8 @@
                           "enum": [
                             "total",
                             "per_unit",
-                            "percent_of_population"
+                            "percent_of_population",
+                            "per_population_member"
                           ]
                         },
                         "chartSettings": {
@@ -110830,6 +111138,10 @@
                             },
                             "anchorYAxisToZero": {
                               "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                              "type": "boolean"
+                            },
+                            "separateValueCharts": {
+                              "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                               "type": "boolean"
                             }
                           },
@@ -111401,7 +111713,8 @@
                           "enum": [
                             "total",
                             "per_unit",
-                            "percent_of_population"
+                            "percent_of_population",
+                            "per_population_member"
                           ]
                         },
                         "chartSettings": {
@@ -111415,6 +111728,10 @@
                             },
                             "anchorYAxisToZero": {
                               "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                              "type": "boolean"
+                            },
+                            "separateValueCharts": {
+                              "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                               "type": "boolean"
                             }
                           },
@@ -111991,7 +112308,8 @@
                           "enum": [
                             "total",
                             "per_unit",
-                            "percent_of_population"
+                            "percent_of_population",
+                            "per_population_member"
                           ]
                         },
                         "chartSettings": {
@@ -112005,6 +112323,10 @@
                             },
                             "anchorYAxisToZero": {
                               "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                              "type": "boolean"
+                            },
+                            "separateValueCharts": {
+                              "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                               "type": "boolean"
                             }
                           },
@@ -114697,7 +115019,8 @@
                     "enum": [
                       "total",
                       "per_unit",
-                      "percent_of_population"
+                      "percent_of_population",
+                      "per_population_member"
                     ]
                   },
                   "chartSettings": {
@@ -114711,6 +115034,10 @@
                       },
                       "anchorYAxisToZero": {
                         "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                        "type": "boolean"
+                      },
+                      "separateValueCharts": {
+                        "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                         "type": "boolean"
                       }
                     },
@@ -114803,12 +115130,13 @@
                               ]
                             },
                             "showAs": {
-                              "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).",
+                              "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                               "type": "string",
                               "enum": [
                                 "total",
                                 "per_unit",
-                                "percent_of_population"
+                                "percent_of_population",
+                                "per_population_member"
                               ]
                             }
                           },
@@ -115096,7 +115424,8 @@
                     "enum": [
                       "total",
                       "per_unit",
-                      "percent_of_population"
+                      "percent_of_population",
+                      "per_population_member"
                     ]
                   },
                   "chartSettings": {
@@ -115110,6 +115439,10 @@
                       },
                       "anchorYAxisToZero": {
                         "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                        "type": "boolean"
+                      },
+                      "separateValueCharts": {
+                        "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                         "type": "boolean"
                       }
                     },
@@ -115494,7 +115827,8 @@
                     "enum": [
                       "total",
                       "per_unit",
-                      "percent_of_population"
+                      "percent_of_population",
+                      "per_population_member"
                     ]
                   },
                   "chartSettings": {
@@ -115508,6 +115842,10 @@
                       },
                       "anchorYAxisToZero": {
                         "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                        "type": "boolean"
+                      },
+                      "separateValueCharts": {
+                        "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                         "type": "boolean"
                       }
                     },
@@ -115914,7 +116252,8 @@
                     "enum": [
                       "total",
                       "per_unit",
-                      "percent_of_population"
+                      "percent_of_population",
+                      "per_population_member"
                     ]
                   },
                   "chartSettings": {
@@ -115928,6 +116267,10 @@
                       },
                       "anchorYAxisToZero": {
                         "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                        "type": "boolean"
+                      },
+                      "separateValueCharts": {
+                        "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                         "type": "boolean"
                       }
                     },
@@ -116339,7 +116682,8 @@
                     "enum": [
                       "total",
                       "per_unit",
-                      "percent_of_population"
+                      "percent_of_population",
+                      "per_population_member"
                     ]
                   },
                   "chartSettings": {
@@ -116353,6 +116697,10 @@
                       },
                       "anchorYAxisToZero": {
                         "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                        "type": "boolean"
+                      },
+                      "separateValueCharts": {
+                        "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                         "type": "boolean"
                       }
                     },
@@ -116759,7 +117107,8 @@
                     "enum": [
                       "total",
                       "per_unit",
-                      "percent_of_population"
+                      "percent_of_population",
+                      "per_population_member"
                     ]
                   },
                   "chartSettings": {
@@ -116773,6 +117122,10 @@
                       },
                       "anchorYAxisToZero": {
                         "description": "Line charts only: whether the y-axis starts at 0. Defaults to true.",
+                        "type": "boolean"
+                      },
+                      "separateValueCharts": {
+                        "description": "Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.",
                         "type": "boolean"
                       }
                     },
