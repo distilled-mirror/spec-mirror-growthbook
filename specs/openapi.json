@@ -215,7 +215,7 @@
     {
       "name": "meta",
       "x-displayName": "Meta",
-      "description": "Server metadata, including the running build's version and commit for version-skew checks."
+      "description": "Server metadata, including the running build's version and commit for version-skew checks, plus search over the docs and this API reference."
     },
     {
       "name": "ContextualBandits",
@@ -311,6 +311,11 @@
       "name": "AdobeExperiencePlatformQueryServiceConnection_model",
       "x-displayName": "Adobe Experience Platform Query Service Connection",
       "description": "<SchemaDefinition schemaRef=\"#/components/schemas/AdobeExperiencePlatformQueryServiceConnection\" />"
+    },
+    {
+      "name": "Advisory_model",
+      "x-displayName": "Advisory",
+      "description": "<SchemaDefinition schemaRef=\"#/components/schemas/Advisory\" />"
     },
     {
       "name": "AggregatedFactTable_model",
@@ -20711,6 +20716,13 @@
                     "experiment": {
                       "$ref": "#/components/schemas/ExperimentWithEnhancedStatus"
                     },
+                    "advisories": {
+                      "description": "Interesting findings about these results that are worth a look, most important first. At most 10 are returned, so less important findings may be left out. An empty list means there is nothing to surface.",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Advisory"
+                      }
+                    },
                     "result": {
                       "$ref": "#/components/schemas/ExperimentResults"
                     }
@@ -37697,7 +37709,7 @@
       "put": {
         "operationId": "putConfigRevisionMetadata",
         "summary": "Update config metadata in a draft revision",
-        "description": "Stages metadata changes (name, owner, description, project, lineage parent, extensibility) on the draft. Pass `version: \"new\"` to auto-create a draft. The change is only applied to the live config when the revision is merged.",
+        "description": "Stages metadata changes (name, owner, description, project, lineage parent, extensibility) on the draft. Pass `version: \"new\"` to auto-create a draft. The change is only applied to the live config when the revision is merged.\n\nIf the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.",
         "tags": [
           "config-revisions"
         ],
@@ -37839,7 +37851,7 @@
       "put": {
         "operationId": "putConfigRevisionValue",
         "summary": "Update the value of a config draft revision",
-        "description": "Stages a new `value` (this config's own JSON object) on the draft. Pass `version: \"new\"` to auto-create a draft. A `@config:` inheritance entry in the value is rejected — express lineage via the `parent`/`extends` metadata fields instead. Configs are environment-agnostic: there is no per-environment override (use a Constant for that).\n\nInheritance is a deep (targeted) patch: this value is merged onto the resolved parent recursively, key by key — restate only the leaves you want to change and the rest are inherited. Arrays and scalars replace wholesale, `null` is a value (it does not delete a key), and a value composed from a constant via `$extends` is applied whole.\n\nSet `inferSchemaIfMissing: true` to derive and stage a field schema from the value when the config has none yet.",
+        "description": "Stages a new `value` (this config's own JSON object) on the draft. Pass `version: \"new\"` to auto-create a draft. A `@config:` inheritance entry in the value is rejected — express lineage via the `parent`/`extends` metadata fields instead. Configs are environment-agnostic: there is no per-environment override (use a Constant for that).\n\nInheritance is a deep (targeted) patch: this value is merged onto the resolved parent recursively, key by key — restate only the leaves you want to change and the rest are inherited. Arrays and scalars replace wholesale, `null` is a value (it does not delete a key), and a value composed from a constant via `$extends` is applied whole.\n\nSet `inferSchemaIfMissing: true` to derive and stage a field schema from the value when the config has none yet.\n\nIf the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.",
         "tags": [
           "config-revisions"
         ],
@@ -37968,7 +37980,7 @@
       "put": {
         "operationId": "putConfigRevisionProperty",
         "summary": "Set one property of a config draft revision's value",
-        "description": "Stages a single property of this config's own value on the draft, leaving every other property untouched. Prefer this over `PUT .../value` when changing one field: a whole-value write from a stale read silently drops properties someone else added in the meantime.\n\n`null` is a value (it does not remove the property) — use `DELETE .../property` to remove one. Pass `version: \"new\"` to auto-create a draft.",
+        "description": "Stages a single property of this config's own value on the draft, leaving every other property untouched. Prefer this over `PUT .../value` when changing one field: a whole-value write from a stale read silently drops properties someone else added in the meantime.\n\n`null` is a value (it does not remove the property) — use `DELETE .../property` to remove one. Pass `version: \"new\"` to auto-create a draft.\n\nIf the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.",
         "tags": [
           "config-revisions"
         ],
@@ -38090,7 +38102,7 @@
       "delete": {
         "operationId": "deleteConfigRevisionProperty",
         "summary": "Remove one property from a config draft revision's value",
-        "description": "Stages removal of a single property from this config's own value on the draft; the config then inherits that property from its parent (if any). Every other property is untouched. Pass `version: \"new\"` to auto-create a draft.",
+        "description": "Stages removal of a single property from this config's own value on the draft; the config then inherits that property from its parent (if any). Every other property is untouched. Pass `version: \"new\"` to auto-create a draft.\n\nIf the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.",
         "tags": [
           "config-revisions"
         ],
@@ -38174,7 +38186,7 @@
       "put": {
         "operationId": "putConfigRevisionSchema",
         "summary": "Update or import the schema of a config draft revision",
-        "description": "Stages this config's field schema on the draft. Provide exactly ONE source:\n- `schema`: a schema document — `{ type: \"json-schema\", value }` (a JSON Schema object) or `{ type: \"typescript\", value }` (TypeScript source). **JSON Schema is the recommended (\"happy path\") format** — it is the canonical pivot, preserves nested objects/arrays, and resolves local `$ref`/`$defs` (so generator output with referenced types works). `typescript` is a best-effort convenience parser. All conversions are lossy-by-design and degrade exotic constructs to permissive types WITH warnings (returned in `warnings`).\n- `infer: true`: derive the schema from the draft's value.\n\nFields whose key a published ancestor already owns follow \"base wins\": an identical re-declaration is stripped with a `redundant-declaration` warning; one with a differing definition is rejected. Pass `version: \"new\"` to auto-create a draft.",
+        "description": "Stages this config's field schema on the draft. Provide exactly ONE source:\n- `schema`: a schema document — `{ type: \"json-schema\", value }` (a JSON Schema object) or `{ type: \"typescript\", value }` (TypeScript source). **JSON Schema is the recommended (\"happy path\") format** — it is the canonical pivot, preserves nested objects/arrays, and resolves local `$ref`/`$defs` (so generator output with referenced types works). `typescript` is a best-effort convenience parser. All conversions are lossy-by-design and degrade exotic constructs to permissive types WITH warnings (returned in `warnings`).\n- `infer: true`: derive the schema from the draft's value.\n\nFields whose key a published ancestor already owns follow \"base wins\": an identical re-declaration is stripped with a `redundant-declaration` warning; one with a differing definition is rejected. Pass `version: \"new\"` to auto-create a draft.\n\nIf the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.",
         "tags": [
           "config-revisions"
         ],
@@ -38306,7 +38318,7 @@
       "put": {
         "operationId": "putConfigRevisionProjection",
         "summary": "Set (or update) a config's per-source render projection on a draft",
-        "description": "Stages a per-source render projection on the draft, AND the schema it implies. Provide a named `schema` source (`{ type: \"typescript\" | \"protobuf\" | \"python\" | \"go\" | \"rust\" | \"json-schema\", value }`) for the consuming codebase identified by `source`: GrowthBook derives the config's canonical schema from it (so the change projects into the Config) and captures that source's named-type structure under `renderProjections[source]`. Both are staged on the draft and published through the normal flow. Pass `version: \"new\"` to auto-create a draft. Lossy conversions degrade with `warnings`.",
+        "description": "Stages a per-source render projection on the draft, AND the schema it implies. Provide a named `schema` source (`{ type: \"typescript\" | \"protobuf\" | \"python\" | \"go\" | \"rust\" | \"json-schema\", value }`) for the consuming codebase identified by `source`: GrowthBook derives the config's canonical schema from it (so the change projects into the Config) and captures that source's named-type structure under `renderProjections[source]`. Both are staged on the draft and published through the normal flow. Pass `version: \"new\"` to auto-create a draft. Lossy conversions degrade with `warnings`.\n\nIf the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.",
         "tags": [
           "config-revisions"
         ],
@@ -39389,7 +39401,7 @@
       "post": {
         "operationId": "postConfigRevisionRevert",
         "summary": "Revert the config to a prior revision",
-        "description": "Creates a new draft (or immediately publishes) whose content matches the specified historical revision. Defaults to creating a draft; when the org enables 'reverts bypass approval' it defaults to publishing immediately. Pass `strategy` to override.",
+        "description": "Creates a new draft (or immediately publishes) whose content matches the specified historical revision. Defaults to creating a draft; when the org enables 'reverts bypass approval' it defaults to publishing immediately. Pass `strategy` to override.\n\nIf the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.",
         "tags": [
           "config-revisions"
         ],
@@ -40368,7 +40380,7 @@
     "/v1/organizations": {
       "get": {
         "operationId": "listOrganizations",
-        "summary": "Get all organizations (only for super admins on multi-org Enterprise Plan only)",
+        "summary": "Get all organizations (requires a super admin token on a multi-org Enterprise Plan)",
         "tags": [
           "organizations"
         ],
@@ -40443,7 +40455,7 @@
       },
       "post": {
         "operationId": "postOrganization",
-        "summary": "Create a single organization (only for super admins on multi-org Enterprise Plan only)",
+        "summary": "Create a single organization (requires a super admin token on a multi-org Enterprise Plan)",
         "tags": [
           "organizations"
         ],
@@ -40461,6 +40473,10 @@
                   "externalId": {
                     "type": "string",
                     "description": "An optional identifier that you use within your company for the organization"
+                  },
+                  "ownerEmail": {
+                    "type": "string",
+                    "description": "Email of an existing user to make the organization's first admin. Required with a super admin token"
                   }
                 },
                 "required": [
@@ -40506,7 +40522,7 @@
     "/v1/organizations/{id}": {
       "put": {
         "operationId": "putOrganization",
-        "summary": "Edit a single organization (only for super admins on multi-org Enterprise Plan only)",
+        "summary": "Edit a single organization (requires a super admin token on a multi-org Enterprise Plan)",
         "tags": [
           "organizations"
         ],
@@ -45548,6 +45564,205 @@
           {
             "lang": "cURL",
             "source": "curl -X GET 'https://api.growthbook.io/api/v1/version' \\\n  -H 'Authorization: Bearer YOUR_API_KEY'"
+          }
+        ]
+      }
+    },
+    "/v1/docs/search": {
+      "get": {
+        "operationId": "searchDocs",
+        "summary": "Search the GrowthBook docs and REST API reference",
+        "description": "Returns short snippets. Read a full page with `GET /docs/page?path=`.",
+        "tags": [
+          "meta"
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Defaults to 8",
+            "schema": {
+              "description": "Defaults to 8",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "guide",
+                              "api"
+                            ]
+                          },
+                          "operationId": {
+                            "type": "string"
+                          },
+                          "model": {
+                            "type": "string"
+                          },
+                          "method": {
+                            "type": "string"
+                          },
+                          "apiPath": {
+                            "type": "string"
+                          },
+                          "deprecated": {
+                            "type": "boolean"
+                          },
+                          "snippet": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "path",
+                          "url",
+                          "type",
+                          "deprecated",
+                          "snippet"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "results"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "source": "curl -X GET 'https://api.growthbook.io/api/v1/docs/search' \\\n  -H 'Authorization: Bearer YOUR_API_KEY'"
+          }
+        ]
+      }
+    },
+    "/v1/docs/page": {
+      "get": {
+        "operationId": "getDocsPage",
+        "summary": "Read a GrowthBook docs page or REST API operation",
+        "description": "Content is paginated. Keep calling with `offset=nextOffset` until `nextOffset` is null.",
+        "tags": [
+          "meta"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/path"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Pass the previous response's `nextOffset` to keep reading",
+            "schema": {
+              "description": "Pass the previous response's `nextOffset` to keep reading",
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "$ref": "#/components/parameters/section"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "guide",
+                        "api"
+                      ]
+                    },
+                    "content": {
+                      "type": "string"
+                    },
+                    "offset": {
+                      "type": "number"
+                    },
+                    "totalLength": {
+                      "type": "number"
+                    },
+                    "nextOffset": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "path",
+                    "url",
+                    "type",
+                    "content",
+                    "offset",
+                    "totalLength",
+                    "nextOffset"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "source": "curl -X GET 'https://api.growthbook.io/api/v1/docs/page' \\\n  -H 'Authorization: Bearer YOUR_API_KEY'"
           }
         ]
       }
@@ -88544,6 +88759,32 @@
           "description": "Name of the global role"
         }
       },
+      "path": {
+        "name": "path",
+        "in": "query",
+        "required": true,
+        "description": "A `path` from search results, e.g. `app/sticky-bucketing` or `api/features-v2/operation/postFeatureV2`",
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "A `path` from search results, e.g. `app/sticky-bucketing` or `api/features-v2/operation/postFeatureV2`"
+        }
+      },
+      "section": {
+        "name": "section",
+        "in": "query",
+        "description": "API operations only. Defaults to `all`",
+        "schema": {
+          "description": "API operations only. Defaults to `all`",
+          "type": "string",
+          "enum": [
+            "all",
+            "request",
+            "responses"
+          ]
+        }
+      },
       "wait": {
         "name": "wait",
         "in": "query",
@@ -96527,6 +96768,50 @@
           "settings"
         ],
         "additionalProperties": false
+      },
+      "Advisory": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Identifies the finding. The shape of `subject` and `evidence` depends on it."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "caution",
+              "insight"
+            ],
+            "description": "How to read the finding: `caution` is something to keep in mind when reading a result, and `insight` is something worth knowing. More kinds may be added, so handle values that are not listed here."
+          },
+          "message": {
+            "type": "string",
+            "description": "A readable summary of the finding."
+          },
+          "subject": {
+            "description": "What the finding relates to. Its shape depends on `type`.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "evidence": {
+            "description": "The data that supports the message. Its shape depends on `type`.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "type",
+          "kind",
+          "message"
+        ],
+        "additionalProperties": false,
+        "description": "An interesting finding about the results, with supporting data."
       },
       "VisualChangeset": {
         "type": "object",
@@ -121797,6 +122082,7 @@
       "name": "Models",
       "tags": [
         "AdobeExperiencePlatformQueryServiceConnection_model",
+        "Advisory_model",
         "AggregatedFactTable_model",
         "AnalyticsExploration_model",
         "Archetype_model",
