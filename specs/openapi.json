@@ -29677,7 +29677,7 @@
       "post": {
         "operationId": "updateDataSource",
         "summary": "Update a data source",
-        "description": "Fields left out keep their current values. To clear one, send an explicit empty value (`[]`, `\"\"` or `false`). Connection settings are changed in the app.",
+        "description": "Fields left out keep their current values. To clear one, send an explicit empty value (`[]`, `\"\"` or `false`).",
         "tags": [
           "data-sources"
         ],
@@ -29706,6 +29706,63 @@
                     "items": {
                       "type": "string"
                     }
+                  },
+                  "connection": {
+                    "description": "Same shape as on create; `type` must match. Optional fields left out keep their stored values and an empty secret keeps the stored one, while `null` removes an optional field. However a new host, port or account drops the stored secrets. Tested before it's saved.",
+                    "oneOf": [
+                      {
+                        "title": "Postgres Connection",
+                        "$ref": "#/components/schemas/PostgresConnection"
+                      },
+                      {
+                        "title": "Redshift Connection",
+                        "$ref": "#/components/schemas/RedshiftConnection"
+                      },
+                      {
+                        "title": "Vertica Connection",
+                        "$ref": "#/components/schemas/VerticaConnection"
+                      },
+                      {
+                        "title": "Mysql Connection",
+                        "$ref": "#/components/schemas/MysqlConnection"
+                      },
+                      {
+                        "title": "Mssql Connection",
+                        "$ref": "#/components/schemas/MssqlConnection"
+                      },
+                      {
+                        "title": "Snowflake Connection",
+                        "$ref": "#/components/schemas/SnowflakeConnection"
+                      },
+                      {
+                        "title": "Big Query Connection",
+                        "$ref": "#/components/schemas/BigQueryConnection"
+                      },
+                      {
+                        "title": "Athena Connection",
+                        "$ref": "#/components/schemas/AthenaConnection"
+                      },
+                      {
+                        "title": "Presto Connection",
+                        "$ref": "#/components/schemas/PrestoConnection"
+                      },
+                      {
+                        "title": "Databricks Connection",
+                        "$ref": "#/components/schemas/DatabricksConnection"
+                      },
+                      {
+                        "title": "Click House Connection",
+                        "$ref": "#/components/schemas/ClickHouseConnection"
+                      },
+                      {
+                        "title": "Mixpanel Connection",
+                        "$ref": "#/components/schemas/MixpanelConnection"
+                      },
+                      {
+                        "title": "Adobe Experience Platform Query Service Connection",
+                        "$ref": "#/components/schemas/AdobeExperiencePlatformQueryServiceConnection"
+                      }
+                    ]
                   },
                   "eventTracker": {
                     "description": "`eventForwarder` is only accepted unchanged",
@@ -99334,19 +99391,34 @@
             "type": "string"
           },
           "defaultSchema": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "ssl": {
-            "type": "boolean"
+            "type": [
+              "boolean",
+              "null"
+            ]
           },
           "caCert": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "clientCert": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "clientKey": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -99382,19 +99454,34 @@
             "type": "string"
           },
           "defaultSchema": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "ssl": {
-            "type": "boolean"
+            "type": [
+              "boolean",
+              "null"
+            ]
           },
           "caCert": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "clientCert": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "clientKey": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -99430,19 +99517,34 @@
             "type": "string"
           },
           "defaultSchema": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "ssl": {
-            "type": "boolean"
+            "type": [
+              "boolean",
+              "null"
+            ]
           },
           "caCert": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "clientCert": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "clientKey": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -99478,16 +99580,28 @@
             "type": "string"
           },
           "ssl": {
-            "type": "boolean"
+            "type": [
+              "boolean",
+              "null"
+            ]
           },
           "caCert": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "clientCert": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "clientKey": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -99523,22 +99637,35 @@
             "type": "string"
           },
           "defaultSchema": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "requestTimeout": {
-            "type": "integer"
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "options": {
-            "type": "object",
-            "properties": {
-              "encrypt": {
-                "type": "boolean"
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "encrypt": {
+                    "type": "boolean"
+                  },
+                  "trustServerCertificate": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
               },
-              "trustServerCertificate": {
-                "type": "boolean"
+              {
+                "type": "null"
               }
-            },
-            "additionalProperties": false
+            ]
           }
         },
         "required": [
@@ -99562,14 +99689,20 @@
             "type": "string"
           },
           "accessUrl": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "username": {
             "type": "string"
           },
           "password": {
             "description": "For `password` auth",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "database": {
             "type": "string"
@@ -99578,31 +99711,57 @@
             "type": "string"
           },
           "role": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "warehouse": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "authMethod": {
-            "type": "string",
-            "enum": [
-              "password",
-              "key-pair",
-              "workload-identity"
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "password",
+                  "key-pair",
+                  "workload-identity"
+                ]
+              },
+              {
+                "type": "null"
+              }
             ]
           },
           "privateKey": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "privateKeyPassword": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "workloadIdentityProvider": {
-            "type": "string",
-            "enum": [
-              "AWS",
-              "AZURE",
-              "GCP"
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "AWS",
+                  "AZURE",
+                  "GCP"
+                ]
+              },
+              {
+                "type": "null"
+              }
             ]
           }
         },
@@ -99624,26 +99783,48 @@
           },
           "authType": {
             "description": "`auto` uses the server's own credentials: self-hosted only",
-            "type": "string",
-            "enum": [
-              "auto",
-              "json"
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "json"
+                ]
+              },
+              {
+                "type": "null"
+              }
             ]
           },
           "projectId": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "clientEmail": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "privateKey": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "apiEndpoint": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "reservation": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "defaultProject": {
             "type": "string"
@@ -99668,48 +99849,85 @@
           },
           "authType": {
             "description": "`auto` uses the server's own credentials: self-hosted only",
-            "type": "string",
-            "enum": [
-              "auto",
-              "accessKey",
-              "assumeRole"
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "accessKey",
+                  "assumeRole"
+                ]
+              },
+              {
+                "type": "null"
+              }
             ]
           },
           "accessKeyId": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "secretAccessKey": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "assumeRoleARN": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "roleSessionName": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "durationSeconds": {
-            "type": "integer"
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "externalId": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "region": {
             "type": "string"
           },
           "database": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "bucketUri": {
             "type": "string"
           },
           "workGroup": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "catalog": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "resultReuseMaxAgeInMinutes": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -99734,12 +99952,19 @@
             ]
           },
           "authType": {
-            "type": "string",
-            "enum": [
-              "basicAuth",
-              "none",
-              "customAuth",
-              "kerberos"
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "basicAuth",
+                  "none",
+                  "customAuth",
+                  "kerberos"
+                ]
+              },
+              {
+                "type": "null"
+              }
             ]
           },
           "host": {
@@ -99750,34 +99975,61 @@
           },
           "user": {
             "description": "Presto only",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "trinoUser": {
             "description": "Trino only",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "username": {
             "description": "For basicAuth",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "password": {
             "description": "For basicAuth",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "customAuth": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "kerberosServicePrincipal": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "kerberosClientPrincipal": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "kerberosUser": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "source": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "catalog": {
             "type": "string"
@@ -99786,19 +100038,34 @@
             "type": "string"
           },
           "requestTimeout": {
-            "type": "integer"
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "ssl": {
-            "type": "boolean"
+            "type": [
+              "boolean",
+              "null"
+            ]
           },
           "caCert": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "clientCert": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "clientKey": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -99827,15 +100094,24 @@
           },
           "token": {
             "description": "For pat",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "oauthClientId": {
             "description": "For oauth-m2m",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "oauthClientSecret": {
             "description": "For oauth-m2m",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "host": {
             "type": "string"
@@ -99874,7 +100150,10 @@
             "type": "integer"
           },
           "username": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "password": {
             "type": "string"
@@ -99883,32 +100162,59 @@
             "type": "string"
           },
           "maxExecutionTime": {
-            "type": "integer"
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "ssl": {
-            "type": "boolean"
+            "type": [
+              "boolean",
+              "null"
+            ]
           },
           "caCert": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "clientCert": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "clientKey": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "caCertPath": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "clientCertPath": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "clientKeyPath": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "clientCertChainPath": {
             "description": "The `*Path` fields read PEM files on the GrowthBook server: self-hosted with a single organization only",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -99937,10 +100243,17 @@
             "type": "string"
           },
           "server": {
-            "type": "string",
-            "enum": [
-              "standard",
-              "eu"
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "standard",
+                  "eu"
+                ]
+              },
+              {
+                "type": "null"
+              }
             ]
           }
         },
