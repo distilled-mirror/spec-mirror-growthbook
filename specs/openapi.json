@@ -26377,6 +26377,15 @@
               "description": "Filter to attributes available in this project — includes org-wide attributes (no project restriction) and attributes explicitly scoped to this project.",
               "type": "string"
             }
+          },
+          {
+            "name": "includeArchived",
+            "in": "query",
+            "description": "Whether to include archived attributes. Defaults to `false`.",
+            "schema": {
+              "description": "Whether to include archived attributes. Defaults to `false`.",
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
