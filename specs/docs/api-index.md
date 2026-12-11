@@ -11,6 +11,7 @@
 ### Models
 
 - [Adobe Experience Platform Query Service Connection](https://docs.growthbook.io/api/AdobeExperiencePlatformQueryServiceConnection_model.md)
+- [Advisories](https://docs.growthbook.io/api/Advisories_model.md)
 - [Advisory](https://docs.growthbook.io/api/Advisory_model.md)
 - [Aggregated Fact Table](https://docs.growthbook.io/api/AggregatedFactTable_model.md)
 - [Analytics Exploration](https://docs.growthbook.io/api/AnalyticsExploration_model.md)
