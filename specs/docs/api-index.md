@@ -2,7 +2,7 @@
 
 ## API
 
-- [API / Endpoints (507 pages)](https://docs.growthbook.io/_llms/api/endpoints.txt): Projects, Environments, Feature Flags, Feature Revisions, Feature Flags (legacy), Feature Revisions (legacy), Ramp Schedules, Data Sources, Fact Tables, Fact Metrics, Metrics (legacy), Experiments, Namespaces, Experiment Snapshots, Dimensions, Segments, Experiment Reports, SDK Connections, SDK Connection Revisions, Visual Changesets, Saved Groups, Saved Group Revisions, Constants, Constant Revisions, Configs, Config Revisions, Releases, Custom Hooks, Organizations, Members, Event Webhooks, Audit Logs, Code References, Archetypes, Queries, Settings, Attributes, Usage, Meta, Contextual Bandits, information-schema-tables, Dashboards, Contextual Bandit Queries, Interleaving Exposure Queries, Interleaving Experiments, Custom Fields, Metric Groups, Teams, Experiment Templates, Analytics Explorations, Ramp Schedule Templates, Learnings, Holdouts, Auto Runs, Populations, Webhook Secrets, SDK Webhooks.
+- [API / Endpoints (511 pages)](https://docs.growthbook.io/_llms/api/endpoints.txt): Projects, Environments, Feature Flags, Feature Revisions, Feature Flags (legacy), Feature Revisions (legacy), Ramp Schedules, Data Sources, Fact Tables, Fact Metrics, Metrics (legacy), Experiments, Namespaces, Experiment Snapshots, Dimensions, Segments, Experiment Reports, SDK Connections, SDK Connection Revisions, Visual Changesets, Saved Groups, Saved Group Revisions, Constants, Constant Revisions, Configs, Config Revisions, Releases, Custom Hooks, Organizations, Members, Event Webhooks, Audit Logs, Code References, Archetypes, Queries, Settings, Attributes, Usage, Meta, Contextual Bandits, information-schema-tables, Dashboards, Contextual Bandit Queries, Interleaving Exposure Queries, Interleaving Experiments, Custom Fields, Metric Groups, Teams, Experiment Templates, Analytics Explorations, Ramp Schedule Templates, Learnings, Holdouts, Auto Runs, Populations, Webhook Secrets, SDK Webhooks.
 
 ### Introduction
 
@@ -52,6 +52,7 @@
 - [Data Source](https://docs.growthbook.io/api/DataSource_model.md)
 - [Databricks Connection](https://docs.growthbook.io/api/DatabricksConnection_model.md)
 - [Dimension](https://docs.growthbook.io/api/Dimension_model.md)
+- [Dimension Settings](https://docs.growthbook.io/api/DimensionSettings_model.md)
 - [Environment](https://docs.growthbook.io/api/Environment_model.md)
 - [Event](https://docs.growthbook.io/api/Event_model.md)
 - [Event User](https://docs.growthbook.io/api/EventUser_model.md)
@@ -151,6 +152,7 @@
 - [Targeting Rule](https://docs.growthbook.io/api/Targeting Rule_model.md)
 - [Targeting Review Rule](https://docs.growthbook.io/api/TargetingReviewRule_model.md)
 - [Team](https://docs.growthbook.io/api/Team_model.md)
+- [Top Values Run](https://docs.growthbook.io/api/TopValuesRun_model.md)
 - [Vertica Connection](https://docs.growthbook.io/api/VerticaConnection_model.md)
 - [Visual Change](https://docs.growthbook.io/api/VisualChange_model.md)
 - [Visual Changeset](https://docs.growthbook.io/api/VisualChangeset_model.md)
