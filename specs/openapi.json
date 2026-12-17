@@ -19448,10 +19448,10 @@
                     "items": {
                       "type": "string"
                     },
-                    "description": "SQL dimension IDs pre-computed on every update, with timeseries data. Requires the datasource to have pipeline mode enabled. Used instead of the Data Source's pre-computed SQL dimensions while `overridePrecomputedUnitDimensions` is true. If a request leaves `overridePrecomputedUnitDimensions` out, a non-empty list sets it to true."
+                    "description": "SQL Dimension IDs pre-computed on every update, with timeseries data. Requires the datasource to have pipeline mode enabled. Used instead of the Data Source's pre-computed SQL Dimensions while `overridePrecomputedUnitDimensions` is true. If a request leaves `overridePrecomputedUnitDimensions` out, a non-empty list sets it to true."
                   },
                   "overridePrecomputedUnitDimensions": {
-                    "description": "Whether `precomputedUnitDimensionIds` replaces the SQL dimensions the Data Source pre-computes for every experiment. When false, the Data Source's are used.",
+                    "description": "Whether `precomputedUnitDimensionIds` replaces the SQL Dimensions the Data Source pre-computes for every experiment. When false, the Data Source's are used.",
                     "type": "boolean"
                   },
                   "statusUpdateSchedule": {
@@ -19682,7 +19682,7 @@
                 "properties": {
                   "datasourceId": {
                     "type": "string",
-                    "description": "Changing it needs an `assignmentQueryId` from the new one, and drops the metrics, segment and unit dimensions that aren't from it."
+                    "description": "Changing it needs an `assignmentQueryId` from the new one, and drops the metrics, segment and SQL Dimensions that aren't from it."
                   },
                   "assignmentQuery": {
                     "type": "object",
@@ -20450,10 +20450,10 @@
                     "items": {
                       "type": "string"
                     },
-                    "description": "SQL dimension IDs pre-computed on every update, with timeseries data. Requires the datasource to have pipeline mode enabled. Used instead of the Data Source's pre-computed SQL dimensions while `overridePrecomputedUnitDimensions` is true. If a request leaves `overridePrecomputedUnitDimensions` out, a non-empty list sets it to true."
+                    "description": "SQL Dimension IDs pre-computed on every update, with timeseries data. Requires the datasource to have pipeline mode enabled. Used instead of the Data Source's pre-computed SQL Dimensions while `overridePrecomputedUnitDimensions` is true. If a request leaves `overridePrecomputedUnitDimensions` out, a non-empty list sets it to true."
                   },
                   "overridePrecomputedUnitDimensions": {
-                    "description": "Whether `precomputedUnitDimensionIds` replaces the SQL dimensions the Data Source pre-computes for every experiment. When false, the Data Source's are used.",
+                    "description": "Whether `precomputedUnitDimensionIds` replaces the SQL Dimensions the Data Source pre-computes for every experiment. When false, the Data Source's are used.",
                     "type": "boolean"
                   },
                   "ignoreWarnings": {
@@ -21567,7 +21567,7 @@
                   },
                   "dimension": {
                     "type": "string",
-                    "description": "Dimension to break results down by. For Unit Dimensions, use the dimension id (e.g. \"dim_abc123\"). For Experiment Dimensions, use \"exp:<dimensionName>\" (e.g. \"exp:country\"). Built-in pre-exposure dimensions include \"pre:date\" and, when configured, \"pre:activation\". Use \"cutoff:<ISO datetime>\" (e.g. \"cutoff:2026-01-15T00:12:00.000Z\") to split units by whether they were first exposed before or after the cutoff; it must fall within the phase dates. Use \"combo:<dimA>::<dimB>\" (e.g. \"combo:exp:country::dim_abc123\") to break down by the intersection of two dimensions, each an Experiment Dimension or Unit Dimension id; values beyond the top 20 combined slices are merged into \"(other)\". Omit this field to create a standard snapshot."
+                    "description": "Dimension to break results down by. For SQL Dimensions, use the dimension id (e.g. \"dim_abc123\"). For Exposure Dimensions, use \"exp:<dimensionName>\" (e.g. \"exp:country\"). Built-in pre-Exposure Dimensions include \"pre:date\" and, when configured, \"pre:activation\". Use \"cutoff:<ISO datetime>\" (e.g. \"cutoff:2026-01-15T00:12:00.000Z\") to split units by whether they were first exposed before or after the cutoff; it must fall within the phase dates. Use \"combo:<dimA>::<dimB>\" (e.g. \"combo:exp:country::dim_abc123\") to break down by the intersection of two dimensions, each an Exposure Dimension or SQL Dimension id; values beyond the top 20 combined slices are merged into \"(other)\". Omit this field to create a standard snapshot."
                   },
                   "phase": {
                     "type": "integer",
@@ -30210,7 +30210,7 @@
       "get": {
         "operationId": "getDataSourceDimensionSettings",
         "summary": "Get a Data Source's dimension settings",
-        "description": "Lists every exposure dimension and SQL dimension on the Data Source and whether each is pre-computed. For exposure dimensions it also lists the values and post-stratification on each assignment query. Until the settings are first saved, they are derived from saved values: an exposure dimension with values is pre-computed and post-stratified, unless the Data Source has too many dimension values to pre-compute them all.",
+        "description": "Lists every Exposure Dimension and SQL Dimension on the Data Source and whether each is pre-computed. For Exposure Dimensions it also lists the values and post-stratification on each assignment query. Until the settings are first saved, they are derived from saved values: an Exposure Dimension with values is pre-computed and post-stratified, unless the Data Source has too many dimension values to pre-compute them all.",
         "tags": [
           "dimensions"
         ],
@@ -30257,7 +30257,7 @@
       "post": {
         "operationId": "postDataSourceDimensionSettings",
         "summary": "Change a Data Source's dimension settings",
-        "description": "Sets pre-compute for exposure and SQL dimensions, and the values of exposure dimensions per assignment query, in one call. Everything merges: anything not listed keeps its current value.\n\nValues are applied before pre-compute. An exposure dimension's first values on an assignment query turn its pre-compute on, unless it was turned off, so an explicit `precompute: false` in the same request wins.\n\nThe first request that sets `precompute` on an exposure dimension saves the Data Source's settings, even when the flag matches the current one. After that, pre-compute flags are no longer derived from saved values.\n\nFor now, post-stratification follows pre-compute and values: an exposure dimension is post-stratified on an assignment query when it's pre-computed and has values there. Results of running experiments change at their next update.\n\nEvery problem is checked before anything is saved. If any change can't be made, nothing is saved and one 400 lists each problem by field.",
+        "description": "Sets pre-compute for Exposure and SQL Dimensions, and the values of Exposure Dimensions per assignment query, in one call. Everything merges: anything not listed keeps its current value.\n\nValues are applied before pre-compute. An Exposure Dimension's first values on an assignment query turn its pre-compute on, unless it was turned off, so an explicit `precompute: false` in the same request wins.\n\nThe first request that sets `precompute` on an Exposure Dimension saves the Data Source's settings, even when the flag matches the current one. After that, pre-compute flags are no longer derived from saved values.\n\nFor now, post-stratification follows pre-compute and values: an Exposure Dimension is post-stratified on an assignment query when it's pre-computed and has values there. Results of running experiments change at their next update.\n\nEvery problem is checked before anything is saved. If any change can't be made, nothing is saved and one 400 lists each problem by field.",
         "tags": [
           "dimensions"
         ],
@@ -30314,7 +30314,7 @@
                                       "valuesSource": {
                                         "type": "string",
                                         "const": "topValues",
-                                        "description": "Use the dimension's most common values from a refresh of this assignment query. Saving a refresh updates every `topValues` exposure dimension of the query"
+                                        "description": "Use the dimension's most common values from a refresh of this assignment query. Saving a refresh updates every `topValues` Exposure Dimension of the query"
                                       },
                                       "runId": {
                                         "type": "string",
@@ -30376,7 +30376,7 @@
                             },
                             "dimensionId": {
                               "type": "string",
-                              "description": "The SQL dimension's id"
+                              "description": "The SQL Dimension's id"
                             },
                             "precompute": {
                               "type": "boolean"
@@ -30427,7 +30427,7 @@
                       "items": {
                         "$ref": "#/components/schemas/warnings"
                       },
-                      "description": "Effects of this change worth checking, such as an exposure dimension that won't be pre-computed or post-stratified on an assignment query because it has no values there. The change is still saved. Empty when there are none"
+                      "description": "Effects of this change worth checking, such as an Exposure Dimension that won't be pre-computed or post-stratified on an assignment query because it has no values there. The change is still saved. Empty when there are none"
                     }
                   },
                   "required": [
@@ -30486,7 +30486,7 @@
       "post": {
         "operationId": "postTopValuesRefresh",
         "summary": "Start Top Values refreshes",
-        "description": "Starts one warehouse query per assignment query. Each finds the most common values of every exposure dimension on that assignment query over the last 14 days. Poll each returned refresh until it finishes.\n\nIf a refresh of an assignment query is already running, that refresh is returned instead of starting another.\n\nEvery assignment query is checked first. If any can't be refreshed, none are started, and one 400 lists each problem by field. A refresh that passes the checks but fails to start is returned with status `failed` and its `error`; the others still run.",
+        "description": "Starts one warehouse query per assignment query. Each finds the most common values of every Exposure Dimension on that assignment query over the last 14 days. Poll each returned refresh until it finishes.\n\nIf a refresh of an assignment query is already running, that refresh is returned instead of starting another.\n\nEvery assignment query is checked first. If any can't be refreshed, none are started, and one 400 lists each problem by field. A refresh that passes the checks but fails to start is returned with status `failed` and its `error`; the others still run.",
         "tags": [
           "dimensions"
         ],
@@ -30516,11 +30516,11 @@
                     "items": {
                       "type": "string"
                     },
-                    "description": "The assignment queries whose exposure dimensions to refresh"
+                    "description": "The assignment queries whose Exposure Dimensions to refresh"
                   },
                   "applyWhenFinished": {
                     "type": "boolean",
-                    "description": "Save each refresh's values to the `topValues` exposure dimensions of its assignment query when it succeeds. Exposure dimensions with `custom` values are left alone. Defaults to false, which saves nothing"
+                    "description": "Save each refresh's values to the `topValues` Exposure Dimensions of its assignment query when it succeeds. Exposure Dimensions with `custom` values are left alone. Defaults to false, which saves nothing"
                   }
                 },
                 "required": [
@@ -30601,7 +30601,7 @@
       "get": {
         "operationId": "getTopValuesRun",
         "summary": "Get a Top Values refresh",
-        "description": "Returns a refresh's status and, once it has succeeded, the most common values it found for each exposure dimension. Poll until `status` is no longer `running`.",
+        "description": "Returns a refresh's status and, once it has succeeded, the most common values it found for each Exposure Dimension. Poll until `status` is no longer `running`.",
         "tags": [
           "dimensions"
         ],
@@ -53945,7 +53945,7 @@
                                                 ]
                                               },
                                               "showAs": {
-                                                "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
+                                                "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                                                 "type": "string",
                                                 "enum": [
                                                   "total",
@@ -53967,7 +53967,7 @@
                                           }
                                         },
                                         "population": {
-                                          "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
+                                          "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
                                           "$ref": "#/components/schemas/ExplorationPopulation"
                                         }
                                       },
@@ -58749,7 +58749,7 @@
                                                 ]
                                               },
                                               "showAs": {
-                                                "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
+                                                "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                                                 "type": "string",
                                                 "enum": [
                                                   "total",
@@ -58771,7 +58771,7 @@
                                           }
                                         },
                                         "population": {
-                                          "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
+                                          "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
                                           "$ref": "#/components/schemas/ExplorationPopulation"
                                         }
                                       },
@@ -63799,7 +63799,7 @@
                                             ]
                                           },
                                           "showAs": {
-                                            "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
+                                            "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                                             "type": "string",
                                             "enum": [
                                               "total",
@@ -63821,7 +63821,7 @@
                                       }
                                     },
                                     "population": {
-                                      "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
+                                      "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
                                       "$ref": "#/components/schemas/ExplorationPopulation"
                                     }
                                   },
@@ -68884,7 +68884,7 @@
                                             ]
                                           },
                                           "showAs": {
-                                            "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
+                                            "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                                             "type": "string",
                                             "enum": [
                                               "total",
@@ -68906,7 +68906,7 @@
                                       }
                                     },
                                     "population": {
-                                      "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
+                                      "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
                                       "$ref": "#/components/schemas/ExplorationPopulation"
                                     }
                                   },
@@ -77780,7 +77780,7 @@
                               ]
                             },
                             "showAs": {
-                              "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
+                              "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                               "type": "string",
                               "enum": [
                                 "total",
@@ -77802,7 +77802,7 @@
                         }
                       },
                       "population": {
-                        "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
+                        "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
                         "$ref": "#/components/schemas/ExplorationPopulation"
                       }
                     },
@@ -77905,6 +77905,13 @@
                                               ]
                                             },
                                             "denominator": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            },
+                                            "populationNumerator": {
+                                              "description": "**Beta** — this field is new and may change in backwards-incompatible ways. The value to divide by the row's `populationCount`, when that isn't `numerator`. Present for an experiment exposure population grouped by date, where `populationCount` grows with each date: the value's running total since each member's first exposure, up to this row's date.",
                                               "type": [
                                                 "number",
                                                 "null"
@@ -78040,6 +78047,41 @@
                                 },
                                 "truncated": {
                                   "type": "boolean"
+                                },
+                                "populationPhase": {
+                                  "description": "**Beta** — this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted.",
+                                  "type": "object",
+                                  "properties": {
+                                    "index": {
+                                      "type": "integer"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "startDate": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    },
+                                    "endDate": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ],
+                                      "description": "Null while the phase is still running"
+                                    }
+                                  },
+                                  "required": [
+                                    "index",
+                                    "name",
+                                    "startDate",
+                                    "endDate"
+                                  ],
+                                  "additionalProperties": false
                                 }
                               },
                               "required": [
@@ -78417,7 +78459,7 @@
                                             ]
                                           },
                                           "showAs": {
-                                            "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
+                                            "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                                             "type": "string",
                                             "enum": [
                                               "total",
@@ -78439,7 +78481,7 @@
                                       }
                                     },
                                     "population": {
-                                      "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
+                                      "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
                                       "$ref": "#/components/schemas/ExplorationPopulation"
                                     }
                                   },
@@ -79030,6 +79072,13 @@
                                                 "number",
                                                 "null"
                                               ]
+                                            },
+                                            "populationNumerator": {
+                                              "description": "**Beta** — this field is new and may change in backwards-incompatible ways. The value to divide by the row's `populationCount`, when that isn't `numerator`. Present for an experiment exposure population grouped by date, where `populationCount` grows with each date: the value's running total since each member's first exposure, up to this row's date.",
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
                                             }
                                           },
                                           "required": [
@@ -79161,6 +79210,41 @@
                                 },
                                 "truncated": {
                                   "type": "boolean"
+                                },
+                                "populationPhase": {
+                                  "description": "**Beta** — this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted.",
+                                  "type": "object",
+                                  "properties": {
+                                    "index": {
+                                      "type": "integer"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "startDate": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    },
+                                    "endDate": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ],
+                                      "description": "Null while the phase is still running"
+                                    }
+                                  },
+                                  "required": [
+                                    "index",
+                                    "name",
+                                    "startDate",
+                                    "endDate"
+                                  ],
+                                  "additionalProperties": false
                                 }
                               },
                               "required": [
@@ -80171,6 +80255,13 @@
                                                 "number",
                                                 "null"
                                               ]
+                                            },
+                                            "populationNumerator": {
+                                              "description": "**Beta** — this field is new and may change in backwards-incompatible ways. The value to divide by the row's `populationCount`, when that isn't `numerator`. Present for an experiment exposure population grouped by date, where `populationCount` grows with each date: the value's running total since each member's first exposure, up to this row's date.",
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
                                             }
                                           },
                                           "required": [
@@ -80302,6 +80393,41 @@
                                 },
                                 "truncated": {
                                   "type": "boolean"
+                                },
+                                "populationPhase": {
+                                  "description": "**Beta** — this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted.",
+                                  "type": "object",
+                                  "properties": {
+                                    "index": {
+                                      "type": "integer"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "startDate": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    },
+                                    "endDate": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ],
+                                      "description": "Null while the phase is still running"
+                                    }
+                                  },
+                                  "required": [
+                                    "index",
+                                    "name",
+                                    "startDate",
+                                    "endDate"
+                                  ],
+                                  "additionalProperties": false
                                 }
                               },
                               "required": [
@@ -81339,6 +81465,13 @@
                                                 "number",
                                                 "null"
                                               ]
+                                            },
+                                            "populationNumerator": {
+                                              "description": "**Beta** — this field is new and may change in backwards-incompatible ways. The value to divide by the row's `populationCount`, when that isn't `numerator`. Present for an experiment exposure population grouped by date, where `populationCount` grows with each date: the value's running total since each member's first exposure, up to this row's date.",
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
                                             }
                                           },
                                           "required": [
@@ -81470,6 +81603,41 @@
                                 },
                                 "truncated": {
                                   "type": "boolean"
+                                },
+                                "populationPhase": {
+                                  "description": "**Beta** — this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted.",
+                                  "type": "object",
+                                  "properties": {
+                                    "index": {
+                                      "type": "integer"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "startDate": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    },
+                                    "endDate": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ],
+                                      "description": "Null while the phase is still running"
+                                    }
+                                  },
+                                  "required": [
+                                    "index",
+                                    "name",
+                                    "startDate",
+                                    "endDate"
+                                  ],
+                                  "additionalProperties": false
                                 }
                               },
                               "required": [
@@ -82507,6 +82675,13 @@
                                                 "number",
                                                 "null"
                                               ]
+                                            },
+                                            "populationNumerator": {
+                                              "description": "**Beta** — this field is new and may change in backwards-incompatible ways. The value to divide by the row's `populationCount`, when that isn't `numerator`. Present for an experiment exposure population grouped by date, where `populationCount` grows with each date: the value's running total since each member's first exposure, up to this row's date.",
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
                                             }
                                           },
                                           "required": [
@@ -82638,6 +82813,41 @@
                                 },
                                 "truncated": {
                                   "type": "boolean"
+                                },
+                                "populationPhase": {
+                                  "description": "**Beta** — this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted.",
+                                  "type": "object",
+                                  "properties": {
+                                    "index": {
+                                      "type": "integer"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "startDate": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    },
+                                    "endDate": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ],
+                                      "description": "Null while the phase is still running"
+                                    }
+                                  },
+                                  "required": [
+                                    "index",
+                                    "name",
+                                    "startDate",
+                                    "endDate"
+                                  ],
+                                  "additionalProperties": false
                                 }
                               },
                               "required": [
@@ -83700,6 +83910,13 @@
                                                 "number",
                                                 "null"
                                               ]
+                                            },
+                                            "populationNumerator": {
+                                              "description": "**Beta** — this field is new and may change in backwards-incompatible ways. The value to divide by the row's `populationCount`, when that isn't `numerator`. Present for an experiment exposure population grouped by date, where `populationCount` grows with each date: the value's running total since each member's first exposure, up to this row's date.",
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
                                             }
                                           },
                                           "required": [
@@ -83831,6 +84048,41 @@
                                 },
                                 "truncated": {
                                   "type": "boolean"
+                                },
+                                "populationPhase": {
+                                  "description": "**Beta** — this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted.",
+                                  "type": "object",
+                                  "properties": {
+                                    "index": {
+                                      "type": "integer"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "startDate": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    },
+                                    "endDate": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ],
+                                      "description": "Null while the phase is still running"
+                                    }
+                                  },
+                                  "required": [
+                                    "index",
+                                    "name",
+                                    "startDate",
+                                    "endDate"
+                                  ],
+                                  "additionalProperties": false
                                 }
                               },
                               "required": [
@@ -88414,6 +88666,7 @@
                     "type": "string"
                   },
                   "projects": {
+                    "description": "Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source and every fact table must be in each of these Projects, or in all Projects",
                     "type": "array",
                     "items": {
                       "type": "string"
@@ -88646,6 +88899,7 @@
                     "type": "string"
                   },
                   "projects": {
+                    "description": "Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source and every fact table must be in each of these Projects, or in all Projects",
                     "type": "array",
                     "items": {
                       "type": "string"
@@ -96435,7 +96689,7 @@
             }
           },
           "overridePrecomputedUnitDimensions": {
-            "description": "Whether `precomputedUnitDimensionIds` replaces the SQL dimensions the Data Source pre-computes for every experiment.",
+            "description": "Whether `precomputedUnitDimensionIds` replaces the SQL Dimensions the Data Source pre-computes for every experiment.",
             "type": "boolean"
           },
           "defaultDashboardId": {
@@ -97904,7 +98158,7 @@
             }
           },
           "overridePrecomputedUnitDimensions": {
-            "description": "Whether `precomputedUnitDimensionIds` replaces the SQL dimensions the Data Source pre-computes for every experiment.",
+            "description": "Whether `precomputedUnitDimensionIds` replaces the SQL Dimensions the Data Source pre-computes for every experiment.",
             "type": "boolean"
           },
           "defaultDashboardId": {
@@ -101342,7 +101596,7 @@
                     "type": {
                       "type": "string",
                       "const": "exposure",
-                      "description": "An exposure dimension: a column of assignment queries"
+                      "description": "An Exposure Dimension: a column of assignment queries"
                     },
                     "column": {
                       "type": "string",
@@ -101436,23 +101690,23 @@
                     "type": {
                       "type": "string",
                       "const": "sql",
-                      "description": "A SQL dimension"
+                      "description": "A SQL Dimension"
                     },
                     "dimensionId": {
                       "type": "string",
-                      "description": "The SQL dimension's id"
+                      "description": "The SQL Dimension's id"
                     },
                     "name": {
                       "type": "string",
-                      "description": "The SQL dimension's name. Read-only"
+                      "description": "The SQL Dimension's name. Read-only"
                     },
                     "identifierType": {
                       "type": "string",
-                      "description": "The identifier type the SQL dimension is keyed on. Read-only"
+                      "description": "The identifier type the SQL Dimension is keyed on. Read-only"
                     },
                     "precompute": {
                       "type": "boolean",
-                      "description": "Whether every experiment on the Data Source gets this dimension's breakdown with each results update. Requires a Data Source with Pipeline Mode, and at most 3 SQL dimensions per identifier type can be pre-computed."
+                      "description": "Whether every experiment on the Data Source gets this dimension's breakdown with each results update. Requires a Data Source with Pipeline Mode, and at most 3 SQL Dimensions per identifier type can be pre-computed."
                     }
                   },
                   "required": [
@@ -101466,7 +101720,7 @@
                 }
               ]
             },
-            "description": "Every exposure dimension of the Data Source's assignment queries, then every SQL dimension on it"
+            "description": "Every Exposure Dimension of the Data Source's assignment queries, then every SQL Dimension on it"
           }
         },
         "required": [
@@ -105081,6 +105335,11 @@
             },
             "description": "Value -> additional column to prompt for when a metric filters this column to that value, e.g. {\"Page View\": \"path\", \"Modal Open\": \"properties.modalType\"}. Requires alwaysInlineFilter."
           },
+          "disableTopValues": {
+            "default": false,
+            "type": "boolean",
+            "description": "Never query or store top values for this column, for example for a primary key or personal data. Turning it on deletes the stored top values. When unset, the default applies: off for the event id and IP columns of a managed warehouse, on otherwise. Set to false to keep them on."
+          },
           "deleted": {
             "default": false,
             "type": "boolean"
@@ -105225,6 +105484,11 @@
               "type": "string"
             },
             "description": "Value -> additional column to prompt for when a metric filters this column to that value, e.g. {\"Page View\": \"path\", \"Modal Open\": \"properties.modalType\"}. Requires alwaysInlineFilter."
+          },
+          "disableTopValues": {
+            "default": false,
+            "type": "boolean",
+            "description": "Never query or store top values for this column, for example for a primary key or personal data. Turning it on deletes the stored top values. When unset, the default applies: off for the event id and IP columns of a managed warehouse, on otherwise. Set to false to keep them on."
           },
           "deleted": {
             "default": false,
@@ -112359,7 +112623,7 @@
                                     ]
                                   },
                                   "showAs": {
-                                    "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
+                                    "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                                     "type": "string",
                                     "enum": [
                                       "total",
@@ -112381,7 +112645,7 @@
                               }
                             },
                             "population": {
-                              "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
+                              "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
                               "$ref": "#/components/schemas/ExplorationPopulation"
                             }
                           },
@@ -114827,22 +115091,84 @@
         "additionalProperties": false
       },
       "ExplorationPopulation": {
-        "type": "object",
-        "properties": {
-          "populationId": {
-            "type": "string",
-            "description": "ID of the saved Population"
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "populationId": {
+                "type": "string",
+                "description": "ID of the saved Population"
+              },
+              "unit": {
+                "type": "string",
+                "description": "Identifier type that defines population membership. Every metric's unit must match it, and the population must support it."
+              }
+            },
+            "required": [
+              "populationId",
+              "unit"
+            ],
+            "additionalProperties": false
           },
-          "unit": {
-            "type": "string",
-            "description": "Identifier type that defines population membership. Every metric's unit must match it, and the Population must support it."
+          {
+            "type": "object",
+            "properties": {
+              "steps": {
+                "minItems": 1,
+                "maxItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "experimentExposure"
+                        },
+                        "experimentId": {
+                          "type": "string"
+                        },
+                        "phase": {
+                          "description": "Index of the experiment phase. Omit to follow the latest phase",
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "variationIds": {
+                          "description": "Limit members to these variations. Omit to include all",
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "experimentId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "source"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "An ad-hoc population definition. Currently limited to one experiment exposure step."
+              },
+              "unit": {
+                "type": "string",
+                "description": "Identifier type that defines population membership. Every metric's unit must match it, and the population must support it."
+              }
+            },
+            "required": [
+              "steps",
+              "unit"
+            ],
+            "additionalProperties": false
           }
-        },
-        "required": [
-          "populationId",
-          "unit"
-        ],
-        "additionalProperties": false
+        ]
       },
       "DashboardDraft": {
         "type": "object",
@@ -117474,7 +117800,7 @@
                               ]
                             },
                             "showAs": {
-                              "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
+                              "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                               "type": "string",
                               "enum": [
                                 "total",
@@ -117496,7 +117822,7 @@
                         }
                       },
                       "population": {
-                        "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
+                        "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
                         "$ref": "#/components/schemas/ExplorationPopulation"
                       }
                     },
@@ -122271,7 +122597,7 @@
                               ]
                             },
                             "showAs": {
-                              "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
+                              "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                               "type": "string",
                               "enum": [
                                 "total",
@@ -122293,7 +122619,7 @@
                         }
                       },
                       "population": {
-                        "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
+                        "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
                         "$ref": "#/components/schemas/ExplorationPopulation"
                       }
                     },
@@ -126741,6 +127067,13 @@
                               "number",
                               "null"
                             ]
+                          },
+                          "populationNumerator": {
+                            "description": "**Beta** — this field is new and may change in backwards-incompatible ways. The value to divide by the row's `populationCount`, when that isn't `numerator`. Present for an experiment exposure population grouped by date, where `populationCount` grows with each date: the value's running total since each member's first exposure, up to this row's date.",
+                            "type": [
+                              "number",
+                              "null"
+                            ]
                           }
                         },
                         "required": [
@@ -126872,6 +127205,41 @@
               },
               "truncated": {
                 "type": "boolean"
+              },
+              "populationPhase": {
+                "description": "**Beta** — this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted.",
+                "type": "object",
+                "properties": {
+                  "index": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "startDate": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "endDate": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Null while the phase is still running"
+                  }
+                },
+                "required": [
+                  "index",
+                  "name",
+                  "startDate",
+                  "endDate"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
@@ -127251,7 +127619,7 @@
                               ]
                             },
                             "showAs": {
-                              "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
+                              "description": "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                               "type": "string",
                               "enum": [
                                 "total",
@@ -127273,7 +127641,7 @@
                         }
                       },
                       "population": {
-                        "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
+                        "description": "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
                         "$ref": "#/components/schemas/ExplorationPopulation"
                       }
                     },
