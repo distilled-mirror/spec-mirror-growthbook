@@ -19237,6 +19237,16 @@
                             "additionalProperties": false
                           },
                           "description": "Per-variation weights. Mirrors the GET response."
+                        },
+                        "customFields": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "type": "string"
+                          },
+                          "description": "Values for custom fields that apply to phases."
                         }
                       },
                       "required": [
@@ -20189,6 +20199,16 @@
                             "additionalProperties": false
                           },
                           "description": "Per-variation weights. Mirrors the GET response."
+                        },
+                        "customFields": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "type": "string"
+                          },
+                          "description": "Values for custom fields that apply to phases. Omit to keep the existing values of the phase at the same position. Required for every phase when removing phases from an experiment whose phases have custom field values."
                         }
                       },
                       "required": [
@@ -75069,10 +75089,11 @@
                       "enum": [
                         "feature",
                         "experiment",
-                        "attribute"
+                        "attribute",
+                        "phase"
                       ]
                     },
-                    "description": "What types of objects this custom field is applicable to (feature, experiment, attribute)"
+                    "description": "What types of objects this custom field is applicable to (feature, experiment, attribute, phase). Phase fields can't be required."
                   }
                 },
                 "required": [
@@ -75367,10 +75388,11 @@
                       "enum": [
                         "feature",
                         "experiment",
-                        "attribute"
+                        "attribute",
+                        "phase"
                       ]
                     },
-                    "description": "What types of objects this custom field is applicable to (feature, experiment, attribute)"
+                    "description": "What types of objects this custom field is applicable to (feature, experiment, attribute, phase). Phase fields can't be required."
                   },
                   "active": {
                     "type": "boolean"
@@ -96538,6 +96560,13 @@
                     ],
                     "additionalProperties": false
                   }
+                },
+                "customFields": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
                 }
               },
               "required": [
@@ -98007,6 +98036,13 @@
                     ],
                     "additionalProperties": false
                   }
+                },
+                "customFields": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
                 }
               },
               "required": [
@@ -126497,7 +126533,8 @@
               "enum": [
                 "feature",
                 "experiment",
-                "attribute"
+                "attribute",
+                "phase"
               ]
             }
           },
