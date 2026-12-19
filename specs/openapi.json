@@ -87469,7 +87469,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0,
                     "maximum": 0.5,
-                    "description": "Proportion of traffic placed in the holdout group (e.g. 0.05 for 5%). An equally sized comparison group is sampled from the remaining traffic for measurement, so 2× this value enters the holdout experiment in total. Must be greater than 0 and at most 0.5."
+                    "description": "Proportion of traffic placed in the holdout group (e.g. 0.05 for 5%). Must be greater than 0 and at most 0.5. To change it, send it together with `measurementSize`."
+                  },
+                  "measurementSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1,
+                    "description": "Proportion of traffic sampled from outside the holdout group to compare against it (e.g. 0.05 for 5%). Together with `holdoutSize`, at most 1. To change it, send it together with `holdoutSize`."
                   },
                   "hashAttribute": {
                     "type": "string"
@@ -87691,7 +87697,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0,
                     "maximum": 0.5,
-                    "description": "Proportion of traffic held out, expressed as a decimal (e.g. 0.05 for 5%). An equally-sized control group is bucketed alongside it. Defaults to 0.05. Maximum 0.5."
+                    "description": "Proportion of traffic held out, expressed as a decimal (e.g. 0.05 for 5%). Defaults to 0.05. Maximum 0.5."
+                  },
+                  "measurementSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1,
+                    "description": "Proportion of traffic sampled from outside the holdout group to compare against it, expressed as a decimal (e.g. 0.05 for 5%). Defaults to `holdoutSize`. Together with `holdoutSize`, at most 1."
                   },
                   "hashAttribute": {
                     "type": "string"
@@ -88714,25 +88726,21 @@
                       "type": "object",
                       "properties": {
                         "source": {
-                          "oneOf": [
-                            {
-                              "type": "object",
-                              "properties": {
-                                "type": {
-                                  "type": "string",
-                                  "const": "factTable"
-                                },
-                                "factTableId": {
-                                  "type": "string"
-                                }
-                              },
-                              "required": [
-                                "type",
-                                "factTableId"
-                              ],
-                              "additionalProperties": false
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "factTable"
+                            },
+                            "factTableId": {
+                              "type": "string"
                             }
-                          ]
+                          },
+                          "required": [
+                            "type",
+                            "factTableId"
+                          ],
+                          "additionalProperties": false
                         },
                         "rowFilters": {
                           "type": "array",
@@ -88943,25 +88951,21 @@
                       "type": "object",
                       "properties": {
                         "source": {
-                          "oneOf": [
-                            {
-                              "type": "object",
-                              "properties": {
-                                "type": {
-                                  "type": "string",
-                                  "const": "factTable"
-                                },
-                                "factTableId": {
-                                  "type": "string"
-                                }
-                              },
-                              "required": [
-                                "type",
-                                "factTableId"
-                              ],
-                              "additionalProperties": false
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "factTable"
+                            },
+                            "factTableId": {
+                              "type": "string"
                             }
-                          ]
+                          },
+                          "required": [
+                            "type",
+                            "factTableId"
+                          ],
+                          "additionalProperties": false
                         },
                         "rowFilters": {
                           "type": "array",
@@ -115165,18 +115169,6 @@
                         },
                         "experimentId": {
                           "type": "string"
-                        },
-                        "phase": {
-                          "description": "Index of the experiment phase. Omit to follow the latest phase",
-                          "type": "integer",
-                          "minimum": 0
-                        },
-                        "variationIds": {
-                          "description": "Limit members to these variations. Omit to include all",
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
                         }
                       },
                       "required": [
@@ -115184,6 +115176,18 @@
                         "experimentId"
                       ],
                       "additionalProperties": false
+                    },
+                    "phase": {
+                      "description": "Index of the experiment phase. Omit to follow the latest phase",
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "variationIds": {
+                      "description": "Limit members to these variations. Omit to include all",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
                     }
                   },
                   "required": [
@@ -130488,7 +130492,13 @@
             "type": "number",
             "exclusiveMinimum": 0,
             "maximum": 0.5,
-            "description": "Proportion of traffic placed in the holdout group (e.g. 0.05 for 5%). An equally sized comparison group is sampled from the remaining traffic for measurement, so 2× this value enters the holdout experiment in total. Must be greater than 0 and at most 0.5."
+            "description": "Proportion of traffic placed in the holdout group (e.g. 0.05 for 5%). Must be greater than 0 and at most 0.5."
+          },
+          "measurementSize": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1,
+            "description": "Proportion of traffic sampled from outside the holdout group to compare against it (e.g. 0.05 for 5%). Together with `holdoutSize`, at most 1."
           },
           "hashAttribute": {
             "type": "string",
@@ -130513,7 +130523,7 @@
           },
           "coverage": {
             "type": "number",
-            "description": "Proportion of traffic included in the Holdout experiment: the holdout group plus the equally sized comparison group, so 2× `holdoutSize`."
+            "description": "Proportion of traffic included in the Holdout experiment: `holdoutSize` plus `measurementSize`."
           },
           "trafficSplit": {
             "type": "array",
@@ -130793,6 +130803,7 @@
           "experimentId",
           "skipAsDefaultHoldout",
           "holdoutSize",
+          "measurementSize",
           "hashAttribute",
           "seed",
           "hashVersion",
@@ -131071,25 +131082,21 @@
               "type": "object",
               "properties": {
                 "source": {
-                  "oneOf": [
-                    {
-                      "type": "object",
-                      "properties": {
-                        "type": {
-                          "type": "string",
-                          "const": "factTable"
-                        },
-                        "factTableId": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "type",
-                        "factTableId"
-                      ],
-                      "additionalProperties": false
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "factTable"
+                    },
+                    "factTableId": {
+                      "type": "string"
                     }
-                  ]
+                  },
+                  "required": [
+                    "type",
+                    "factTableId"
+                  ],
+                  "additionalProperties": false
                 },
                 "rowFilters": {
                   "type": "array",
